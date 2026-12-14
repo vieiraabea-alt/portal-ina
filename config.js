@@ -15,8 +15,8 @@ window.PORTAL_CONFIG = {
 
   // Supabase do Portal INA (projeto separado do da Naves).
   // Sem isso, o portal funciona em "modo demonstração".
-  supabaseUrl: '',   // ex.: 'https://abcdefgh.supabase.co'
-  supabaseKey: '',   // a chave "publishable" / "anon" do projeto
+  supabaseUrl: 'https://nikvjclnwzeahsbbkmvn.supabase.co',
+  supabaseKey: 'sb_publishable_-_0qYW-N3H22HlJXSCMr5A_4vLu06uw',
 
   // Código do link do designer (André): endereço-do-portal/?design=CÓDIGO
   // Esse link mostra o campo "Arte do post". Troque o código se o link vazar.
