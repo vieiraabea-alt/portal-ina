@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Entrar · Portal INA</title>
+<link rel="icon" href="/assets/icone.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #061219; --surface: #0A1A24; --surface-2: #10232F; --line: #1E3546; --line-strong: #2A4659;
+  --text: #F4F6F8; --muted: #9DB0BC; --faint: #6A8191; --accent: #44C8F5; --accent-strong: #6BD5F8;
+  --erro: #EF5A5F; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(900px 500px at 85% -10%, rgba(68,200,245,.16), transparent 60%), var(--bg);
+  color: var(--text); font-family: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  display: grid; place-items: center; min-height: 100vh; padding: 24px 16px;
+}
+.box { width: 100%; max-width: 400px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 34px 30px 28px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.logo { height: 44px; width: auto; display: block; margin-bottom: 22px; }
+.eyebrow { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 6px; }
+h1 { font-size: 24px; margin: 0 0 6px; font-weight: 800; letter-spacing: -.01em; }
+p.lead { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 0 0 6px; letter-spacing: .04em; }
+.campo { margin-bottom: 14px; }
+input {
+  width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px;
+}
+input:focus { outline: none; border-color: var(--accent); }
+.senha { position: relative; }
+.senha input { padding-right: 76px; }
+.mostrar { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 6px 8px; }
+.mostrar:hover { color: var(--text); }
+button[type=submit] {
+  width: 100%; margin-top: 8px; font: inherit; font-weight: 800; font-size: 15px; color: #071922; background: var(--accent);
+  border: 0; border-radius: 12px; padding: 13px; cursor: pointer;
+}
+button[type=submit]:hover { background: var(--accent-strong); }
+button[type=submit]:disabled { opacity: .6; cursor: default; }
+.erro { display: none; background: rgba(239,90,95,.12); border: 1px solid rgba(239,90,95,.4); color: #FFC9CB; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+.erro.on { display: block; }
+.rodape { margin-top: 18px; font-size: 12px; color: var(--faint); text-align: center; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main class="box">
+  <img class="logo" src="/assets/logo-escuro.png" alt="INA">
+  <p class="eyebrow">Portal Social Media</p>
+  <h1>Entrar</h1>
+  <p class="lead">Acesso restrito à equipe da INA.</p>
+  <div class="erro" id="erro" role="alert">Usuário ou senha incorretos. Tente de novo.</div>
+  <form method="post" action="/api/login" id="form">
+    <input type="hidden" name="volta" id="volta" value="/">
+    <div class="campo">
+      <label for="usuario">Usuário</label>
+      <input id="usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    </div>
+    <div class="campo senha">
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      <button type="button" class="mostrar" id="mostrar" aria-label="Mostrar senha" style="top: calc(50% + 11px)">Mostrar</button>
+    </div>
+    <button type="submit" id="entrar">Entrar</button>
+  </form>
+  <div class="rodape">O acesso fica salvo neste navegador por 30 dias.</div>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  var v = q.get('volta');
+  if (v && v.charAt(0) === '/' && v.slice(0, 2) !== '//') document.getElementById('volta').value = v;
+  if (q.get('erro')) document.getElementById('erro').classList.add('on');
+  document.getElementById('mostrar').onclick = function () {
+    var s = document.getElementById('senha'); var ver = s.type === 'password';
+    s.type = ver ? 'text' : 'password'; this.textContent = ver ? 'Ocultar' : 'Mostrar';
+  };
+  document.getElementById('form').onsubmit = function () { var b = document.getElementById('entrar'); b.disabled = true; b.textContent = 'Entrando…'; };
+  document.getElementById((q.get('erro') ? 'senha' : 'usuario')).focus();
+</script>
+</body>
+</html>

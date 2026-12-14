@@ -1,0 +1,2086 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INA · Portal Social Media</title>
+<link rel="icon" href="/assets/icone.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('ina-tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<style>
+:root, :root[data-theme="dark"] {
+  --bg: #061219;
+  --surface: #0A1A24;
+  --surface-2: #10232F;
+  --surface-3: #162C3A;
+  --line: #1E3546;
+  --line-strong: #2A4659;
+  --text: #F4F6F8;
+  --muted: #9DB0BC;
+  --faint: #6A8191;
+  --accent: #44C8F5;
+  --accent-strong: #6BD5F8;
+  --accent-soft: rgba(68,200,245,.13);
+  --accent-ink: #071922;
+  --gold: #7FA8D6;
+  --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 12px 32px rgba(0,0,0,.35);
+  --st-aguardando: #8B9BA7;
+  --st-ajustes: #E9A92A;
+  --st-aprovado: #35B57A;
+  --st-agendado: #5B9BFF;
+  --st-reprovado: #EF5A5F;
+  --st-concluido: #A78BFA;
+  --st-pautaok: #2DD4BF;
+  --media-bg: #03090D;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFB;
+  --surface-3: #EAEFF3;
+  --line: #DFE5EA;
+  --line-strong: #C9D2D9;
+  --text: #071922;
+  --muted: #4E6170;
+  --faint: #8A9AA6;
+  --accent: #00579D;
+  --accent-strong: #183865;
+  --accent-soft: rgba(0,87,157,.09);
+  --accent-ink: #FFFFFF;
+  --gold: #183865;
+  --shadow: 0 1px 2px rgba(7,25,34,.04), 0 10px 30px rgba(7,25,34,.06);
+  --st-aguardando: #7C8B96;
+  --st-ajustes: #C98A0C;
+  --st-aprovado: #1E9A62;
+  --st-agendado: #2F76E0;
+  --st-reprovado: #D9393F;
+  --st-concluido: #7656DB;
+  --st-pautaok: #0D9488;
+  --media-bg: #0A1A24;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- layout ---------- */
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.app > * { min-width: 0; }
+html, body { overflow-x: hidden; }
+.side {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+  border-right: 1px solid var(--line); background: var(--surface); padding: 22px 16px 16px;
+}
+.brand { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 20px; border-bottom: 1px solid var(--line); }
+.brand img { height: 40px; width: auto; object-fit: contain; object-position: left; }
+.brand small { color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+.logo-light { display: none !important; }
+:root[data-theme="light"] .logo-light { display: block !important; }
+:root[data-theme="light"] .logo-dark { display: none !important; }
+.nav { flex: 1; overflow-y: auto; padding-top: 14px; }
+.nav-group { margin-bottom: 14px; }
+.nav-label { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); font-weight: 700; padding: 6px 10px; }
+.nav a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; border-radius: 10px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px;
+}
+.nav a:hover { background: var(--surface-2); color: var(--text); }
+.nav a.on { background: var(--accent-soft); color: var(--accent); }
+.nav a .count { font-size: 11px; font-weight: 700; color: var(--faint); background: var(--surface-2); padding: 1px 7px; border-radius: 99px; }
+.nav a.on .count { color: var(--accent); background: transparent; }
+.side-foot { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 12px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+.month { display: flex; align-items: center; gap: 6px; }
+.month b { font-size: 12.5px; min-width: 96px; text-align: center; }
+.icon-btn {
+  width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface-2);
+  display: inline-grid; place-items: center; font-size: 14px; line-height: 1; padding: 0;
+}
+.icon-btn:hover { border-color: var(--line-strong); }
+.switch { width: 40px; height: 22px; border-radius: 99px; border: 1px solid var(--line-strong); background: var(--surface-3); position: relative; padding: 0; }
+.switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: transform .2s; }
+.switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(18px); background: #fff; }
+.agency { font-size: 11.5px; color: var(--faint); font-weight: 600; }
+.sync-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--faint); }
+.sair { font-size: 12px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.sair:hover { color: var(--text); }
+.main { padding: 32px clamp(16px, 4vw, 48px) 80px; max-width: 1240px; width: 100%; }
+
+.demo-banner {
+  background: var(--accent-soft); color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 12px; padding: 10px 14px; font-size: 13px; margin-bottom: 18px;
+}
+.demo-banner b { color: var(--accent); }
+
+/* ---------- cards / hero ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); }
+.hero { padding: 30px 32px; margin-bottom: 22px; position: relative; overflow: hidden; }
+.hero::before {
+  content: ''; position: absolute; inset: 0 0 auto auto; width: 280px; height: 280px; transform: translate(35%, -45%);
+  background: radial-gradient(circle, var(--accent-soft), transparent 70%); pointer-events: none;
+}
+.eyebrow { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+h1 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; margin: 0 0 10px; font-weight: 800; letter-spacing: -.02em; }
+h2 { font-size: 19px; margin: 0; font-weight: 800; letter-spacing: -.01em; }
+.lead { color: var(--muted); margin: 0; max-width: 720px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+.step { border: 1px solid var(--line); background: var(--surface-2); border-radius: 14px; padding: 14px 16px; }
+.step b { display: block; font-size: 14px; margin-bottom: 2px; }
+.step b span { color: var(--accent); margin-right: 4px; }
+.step p { margin: 0; color: var(--muted); font-size: 13px; }
+.home-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.home-card { text-decoration: none; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, border-color .15s; }
+.home-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.home-card .art { height: 150px; background: var(--surface-2); border-bottom: 1px solid var(--line); display: grid; place-items: center; }
+.home-card .art svg { width: 150px; height: 110px; }
+.home-card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.home-card p { margin: 0; color: var(--muted); font-size: 13.5px; flex: 1; }
+.home-card .go { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-top: 8px; }
+
+/* ---------- calendar ---------- */
+.cal { padding: 24px; }
+.cal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.stats { display: flex; gap: 22px; flex-wrap: wrap; }
+.stat b { display: block; font-size: 24px; line-height: 1; font-weight: 800; }
+.stat span { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; background: var(--st-aguardando); }
+.prog { margin: 4px 0 18px; display: grid; gap: 8px; }
+.prog-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.prog-head b { color: var(--text); font-size: 13px; }
+.prog-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: var(--surface-3); gap: 2px; }
+.prog-bar i { display: block; height: 100%; min-width: 4px; transition: width .3s; }
+.prog-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.prog-legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.prog-legend b { color: var(--text); font-variant-numeric: tabular-nums; }
+.prog-legend em { font-style: normal; color: var(--faint); font-variant-numeric: tabular-nums; }
+.rec-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.rec-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+.rec-table th { text-align: left; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 800; padding: 10px 12px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.rec-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--muted); }
+.rec-table td b { color: var(--text); }
+.rec-table tr:last-child td { border-bottom: 0; }
+.rec-table .num { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 700; white-space: nowrap; }
+.rec-table .meta { color: var(--st-aprovado); }
+.rec-table.small { font-size: 12.5px; min-width: 980px; }
+.rec-table a { color: var(--text); font-weight: 700; }
+.rec-table small { color: var(--faint); }
+.rec-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.rec-grid2 h2 { margin-bottom: 12px; }
+.rec-h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 18px 0 8px; }
+.rec-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.rec-stats .stat b { font-size: 22px; }
+.rec-stats .stat span { letter-spacing: .04em; text-transform: none; font-size: 12px; }
+.rec-top, .rec-rules, .rec-acoes { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 13.5px; color: var(--muted); }
+.rec-top li span { color: var(--text); } .rec-top li b { margin-left: 6px; color: var(--accent); font-size: 12px; }
+.rec-rules li::marker, .rec-top li::marker { color: var(--accent); font-weight: 800; }
+.rec-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rec-meta div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+.rec-meta span { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 3px; }
+.rec .date-badge b { font-size: 16px; }
+.rec .date-badge span { font-size: 9.5px; letter-spacing: .04em; display: block; line-height: 1.25; }
+.rec-pend { border-color: color-mix(in srgb, var(--st-ajustes) 45%, transparent); }
+.readbox a { color: var(--text); font-weight: 600; }
+.rec-diag summary { cursor: pointer; display: flex; align-items: baseline; gap: 12px; list-style: none; margin-bottom: 12px; }
+.rec-diag summary::-webkit-details-marker { display: none; }
+.rec-diag summary span { font-size: 12px; color: var(--accent); font-weight: 700; }
+.rec-diag[open] summary span { display: none; }
+.rec-fonte { font-size: 12px; color: var(--faint); margin: 12px 0 0; }
+@media (max-width: 760px) { .rec-grid2, .rec-meta { grid-template-columns: 1fr; } }
+.k-sum { display: flex; gap: 18px; font-size: 13.5px; color: var(--muted); }
+.k-sum b { color: var(--text); font-size: 18px; margin-right: 4px; }
+.k-sum .late b { color: var(--st-reprovado); }
+/* quadro no estilo Trello: colunas de largura fixa lado a lado, rolagem horizontal */
+.k-board { display: flex; gap: 14px; overflow-x: auto; align-items: flex-start; padding: 4px 2px 16px; scroll-snap-type: x proximity; }
+.k-col { flex: 0 0 292px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 10px; scroll-snap-align: start; }
+.k-col-head { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 2px 6px; }
+.k-col-head span { color: var(--muted); font-weight: 700; font-size: 12px; background: var(--surface-3); border-radius: 99px; padding: 1px 9px; }
+.k-col-nota { font-size: 11.5px; color: var(--faint); line-height: 1.45; padding: 0 6px 2px; }
+.k-list { display: flex; flex-direction: column; gap: 10px; min-height: 64px; border-radius: 10px; transition: background .15s; padding: 2px; }
+.k-list.over { background: var(--accent-soft); outline: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 2px; }
+.k-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.18); text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
+.k-card:hover, .k-card:focus-visible { border-color: var(--accent); }
+.k-card.auto { cursor: grab; }
+.k-foot2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.k-move { font-size: 11.5px; color: var(--faint); display: inline-flex; align-items: center; gap: 4px; }
+.k-move select { font: inherit; font-size: 11.5px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: inherit; max-width: 140px; }
+.k-card.done .k-title { text-decoration: line-through; color: var(--muted); }
+.k-card.dragging { opacity: .4; }
+.k-cover { height: 132px; background-color: var(--media-bg); background-size: cover; background-position: center; position: relative; }
+.k-cover.story { height: 170px; background-position: center top; }
+.k-cover .k-n { position: absolute; right: 8px; bottom: 8px; font-size: 10.5px; font-weight: 800; color: #fff; background: rgba(0,0,0,.6); border-radius: 99px; padding: 2px 8px; }
+.k-cover .k-play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 22px; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+.k-body { padding: 12px 14px 12px; display: grid; gap: 8px; }
+.k-labels { display: flex; gap: 6px; flex-wrap: wrap; }
+.k-lab { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; padding: 3px 9px; border-radius: 6px; line-height: 1.3; }
+.k-lab.pr-alta { background: #E5484D; color: #fff; }
+.k-lab.pr-media { background: #F5B82E; color: #2A1E00; }
+.k-lab.pr-baixa { background: #3B82F6; color: #fff; }
+.k-lab.fmt { background: var(--surface-3); color: var(--muted); }
+.k-lab.rec { background: color-mix(in srgb, var(--gold) 22%, var(--surface)); color: var(--gold); }
+.k-lab.li { background: #0A66C2; color: #fff; }
+.k-lab.tag { background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--accent); }
+.main[data-route="pendencias"] { max-width: none; }
+.k-lab.manual { background: var(--accent-soft); color: var(--accent); }
+.k-title { font-weight: 700; font-size: 14.5px; line-height: 1.35; }
+.k-step { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+.k-desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; white-space: pre-wrap; }
+.k-faltam { font-size: 12px; color: var(--st-ajustes); background: color-mix(in srgb, var(--st-ajustes) 10%, transparent); border-radius: 6px; padding: 5px 8px; line-height: 1.4; }
+.k-aprov { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--text); }
+.k-post, .k-open { justify-self: start; background: none; border: 0; padding: 0; font-size: 12px; font-weight: 700; color: var(--accent); text-align: left; cursor: pointer; }
+.k-post:hover, .k-open:hover { text-decoration: underline; }
+.k-foot { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--faint); min-height: 22px; }
+.k-foot .k-check { margin-left: auto; }
+.k-who { color: var(--faint); }
+.k-prazo { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; background: var(--surface-2); border-radius: 6px; padding: 2px 7px; }
+.k-prazo::before { content: '🕑 '; }
+.k-prazo.soon { color: #2A1E00; background: #F5B82E; }
+.k-prazo.late { color: #fff; background: #E5484D; }
+.k-check { background: none; border: 1px solid var(--line-strong); border-radius: 99px; font-size: 11.5px; font-weight: 700; padding: 3px 10px; color: var(--muted); }
+.k-check:hover { color: var(--st-aprovado); border-color: var(--st-aprovado); }
+.k-add { background: none; border: 1px dashed var(--line-strong); border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 700; color: var(--muted); text-align: left; }
+.k-add:hover { color: var(--text); border-color: var(--accent); background: var(--surface); }
+.k-col[data-col="marketing"] .k-col-head b { color: var(--st-agendado); }
+.k-col[data-col="naves"] .k-col-head b { color: var(--accent); }
+.k-col[data-col="agendar"] { border-color: color-mix(in srgb, var(--st-aprovado) 40%, var(--line)); }
+.k-col[data-col="agendar"] .k-col-head b { color: var(--st-aprovado); }
+.k-col[data-col="feito"] .k-col-head b { color: var(--st-concluido); }
+.detail.k-form { gap: 6px; }
+.sheet.single { min-height: 0; }
+.k-form .detail-head { margin-bottom: 6px; }
+.k-lbl { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-top: 10px; }
+.k-in { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--text); }
+.k-in:focus { outline: none; border-color: var(--accent); }
+.k-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.k-grid > div { display: grid; gap: 6px; }
+.k-meta { font-size: 12px; color: var(--faint); }
+.k-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.k-actions .link-btn { margin-left: auto; }
+@media (max-width: 760px) { .k-col { flex-basis: 84vw; } .k-grid { grid-template-columns: 1fr; } }
+.grid7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.wd { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--accent); padding-bottom: 4px; }
+.day {
+  position: relative; aspect-ratio: 1 / 1.08; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line);
+  overflow: hidden; padding: 0; text-align: left;
+}
+.day.empty { visibility: hidden; }
+.day .num { position: absolute; top: 7px; right: 9px; font-size: 13px; font-weight: 800; color: var(--muted); z-index: 2; }
+.day.today { border-color: var(--accent); }
+.day.has { background: var(--surface-3); border-color: var(--line-strong); }
+.day.img .num { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.day.has .num { color: var(--text); }
+.day .bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.day .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 45%, rgba(0,0,0,.55)); }
+.day .ph { position: absolute; inset: 0; padding: 30px 8px 24px; font-size: 11px; line-height: 1.3; font-weight: 600; color: var(--muted); overflow: hidden; }
+.day.has .ph { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, var(--surface-3)), var(--surface-3)); color: var(--text); }
+.day .fmt { position: absolute; top: 7px; left: 7px; z-index: 2; }
+.day .foot { position: absolute; left: 8px; bottom: 7px; right: 8px; display: flex; align-items: center; gap: 5px; z-index: 2; }
+.day .more { font-size: 10.5px; font-weight: 800; color: #fff; background: rgba(0,0,0,.55); border-radius: 99px; padding: 1px 6px; margin-left: auto; }
+.day:not(.empty):hover { border-color: var(--accent); }
+@media (max-width: 1180px) { .day .fmt { display: none; } .day .ph { padding-top: 26px; } }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800;
+  padding: 3px 8px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; white-space: nowrap;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700;
+  padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line-strong); color: var(--muted); background: transparent;
+}
+.chip.accent { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.chip.tag { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border-color: transparent; }
+.chip.gold { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); letter-spacing: .04em; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------- tabs / filters ---------- */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tab {
+  border: 1px solid var(--line-strong); background: var(--surface); border-radius: 99px; padding: 8px 16px; font-weight: 700; font-size: 14px; color: var(--muted);
+}
+.tab small { font-size: 11.5px; margin-left: 6px; color: var(--faint); }
+.tab.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.tab.on small { color: inherit; opacity: .7; }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0 16px; }
+.filter { border: 1px solid var(--line); background: var(--surface-2); border-radius: 99px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.filter.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.progress { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.progress b { color: var(--text); }
+.bar { flex: 1; height: 6px; background: var(--surface-3); border-radius: 99px; overflow: hidden; min-width: 80px; }
+.bar i { display: block; height: 100%; background: var(--st-aprovado); border-radius: 99px; transition: width .3s; }
+.section { padding: 24px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-strong); background: var(--surface-2); border-radius: 10px;
+  padding: 8px 14px; font-weight: 700; font-size: 13px; text-decoration: none; color: var(--text);
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent-strong); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+/* ---------- pauta accordion ---------- */
+.pautas { display: grid; gap: 10px; }
+.pauta { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; }
+.pauta.open { border-color: var(--line-strong); }
+.pauta-head { width: 100%; display: grid; grid-template-columns: 64px 1fr auto auto; align-items: center; gap: 14px; padding: 14px 16px; background: none; border: 0; text-align: left; }
+.pauta-head:hover { background: var(--surface-2); }
+.date-badge { text-align: center; }
+.date-badge b { display: block; font-size: 18px; font-weight: 800; line-height: 1.1; }
+.date-badge span { font-size: 10.5px; letter-spacing: .14em; color: var(--muted); font-weight: 800; }
+.pauta-head .t { font-weight: 700; font-size: 15px; line-height: 1.35; margin-bottom: 6px; }
+.st-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.caret { color: var(--faint); transition: transform .2s; }
+.pauta.open .caret { transform: rotate(180deg); }
+.pauta-body { border-top: 1px solid var(--line); padding: 18px; display: grid; gap: 16px; background: var(--surface-2); }
+
+/* ---------- fields ---------- */
+.field { display: grid; gap: 7px; }
+.field-label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.field-label em { font-style: normal; letter-spacing: 0; text-transform: none; color: var(--faint); font-weight: 600; font-size: 11.5px; }
+.readbox { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; white-space: pre-wrap; color: var(--text); font-size: 14px; }
+textarea {
+  width: 100%; resize: vertical; min-height: 84px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px 14px; font-size: 14px; line-height: 1.55;
+}
+textarea:focus { outline: none; border-color: var(--accent); }
+textarea.one { min-height: 0; }
+.excluir-row { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; }
+.lixeira { display: grid; gap: 8px; }
+.k-del { border: 0; background: transparent; cursor: pointer; opacity: .45; font-size: 13px; padding: 2px 4px; border-radius: 6px; margin-left: auto; }
+.k-del:hover { opacity: 1; background: var(--surface-3); }
+.lix-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.lix-item span { display: block; font-size: 12px; color: var(--faint); margin-top: 2px; }
+.data-in { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; color-scheme: light dark; }
+.etq-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.etq-chip { border: 0; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; color: #1D2125; line-height: 1.2; }
+.etq-add { border: 1px dashed var(--line); background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.etq-add:hover { color: var(--accent); border-color: var(--accent); }
+.etq-pop { margin-top: 10px; border: 1px solid var(--line); background: var(--surface-2, var(--surface)); border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+.etq-pop h4 { margin: 0; font-size: 13px; text-align: center; color: var(--muted); }
+.etq-pop input[type=text] { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.etq-item { display: flex; gap: 6px; align-items: center; }
+.etq-item .etq-chip { flex: 1; text-align: left; display: flex; justify-content: space-between; }
+.etq-ic { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 4px 8px; border-radius: 6px; font: inherit; }
+.etq-ic:hover { background: var(--surface-3); color: var(--text); }
+.etq-pal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.etq-pal button { height: 28px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+.etq-pal button.on { border-color: var(--text); }
+.etq-acts { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+.chip.etq { border: 0; color: #1D2125; }
+.k-lab.etq { color: #1D2125; }
+.field-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; font-size: 12px; color: var(--faint); }
+.saved { color: var(--st-aprovado); font-weight: 700; }
+.status-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.st-btn {
+  display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 99px;
+  padding: 7px 13px; font-size: 13px; font-weight: 700; color: var(--muted);
+}
+.st-btn:hover { color: var(--text); }
+.st-btn.on { color: var(--text); border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--surface)); }
+.st-btn .dot { background: var(--c); }
+
+/* ---------- comments ---------- */
+.comments { display: grid; gap: 8px; }
+.comment { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+.comment .meta { font-size: 11.5px; color: var(--faint); font-weight: 600; margin-bottom: 2px; }
+.comment .meta b { color: var(--text); }
+.comment p { margin: 0; white-space: pre-wrap; }
+.comment .meta { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.c-actions { margin-left: auto; display: inline-flex; gap: 10px; }
+.link-btn { background: none; border: 0; padding: 0; font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.link-btn:hover { color: var(--text); }
+.link-btn.danger:hover, .link-btn.confirm { color: var(--st-reprovado); }
+.c-edit { display: grid; gap: 6px; margin-top: 4px; }
+.c-edit textarea { min-height: 64px; }
+.aprovador-tag { font-size: 12.5px; color: var(--muted); background: color-mix(in srgb, var(--st-aprovado) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--st-aprovado) 35%, transparent); border-radius: 10px; padding: 8px 12px; }
+.aprovador-tag b { color: var(--text); }
+.aprovador-tag .sair-link { margin-left: 6px; color: var(--muted); text-decoration: underline; white-space: nowrap; }
+.aprovador-tag.revisor { background: color-mix(in srgb, var(--st-agendado) 12%, var(--surface)); border-color: color-mix(in srgb, var(--st-agendado) 35%, transparent); }
+.st-btn.locked { opacity: .55; cursor: not-allowed; }
+.lock-note { font-size: 11.5px; color: var(--faint); margin-top: 2px; }
+.lib-note { font-size: 12.5px; color: var(--muted); background: color-mix(in srgb, var(--st-agendado) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--st-agendado) 35%, transparent); border-radius: 10px; padding: 7px 10px; margin-top: 4px; }
+.lib-note b { color: var(--text); }
+.etapa-note { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.etapa-note b { color: var(--text); }
+.etapa-note a { color: var(--accent); font-weight: 700; margin-left: auto; text-decoration: none; }
+.aprov-confirm { border: 1px solid color-mix(in srgb, var(--st-aprovado) 50%, transparent); background: color-mix(in srgb, var(--st-aprovado) 10%, var(--surface)); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; font-size: 13.5px; }
+.aprov-confirm p { margin: 0; color: var(--muted); }
+.aprov-confirm strong { color: var(--text); }
+.aprov-pill { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; color: var(--st-aprovado); letter-spacing: .04em; }
+.aprov-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.no-comments { font-size: 13px; color: var(--faint); }
+.comment-form { display: grid; gap: 8px; }
+.comment-form input { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 13.5px; }
+.comment-form input:focus { outline: none; border-color: var(--accent); }
+.comment-form textarea { min-height: 64px; }
+
+/* ---------- board ---------- */
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-items: start; }
+.col { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 10px; }
+.col-head { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; padding: 2px 4px; }
+.col-head .n { margin-left: auto; color: var(--faint); font-size: 12px; }
+.empty-col { text-align: center; color: var(--faint); font-size: 12.5px; padding: 14px 0; font-weight: 600; }
+.pcard { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-align: left; padding: 0; width: 100%; transition: border-color .15s, transform .15s; }
+.pcard:hover { border-color: var(--accent); transform: translateY(-1px); }
+.pcard .thumb { position: relative; aspect-ratio: 4 / 5; background: var(--media-bg); background-size: cover; background-position: center; }
+.pcard.story .thumb { aspect-ratio: 9 / 16; }
+.pcard.video .thumb { aspect-ratio: 9 / 14; }
+.pcard .thumb .tag { position: absolute; top: 9px; left: 9px; }
+.pcard .thumb .cnt { position: absolute; right: 9px; bottom: 9px; }
+.pcard .thumb .play { position: absolute; inset: 0; display: grid; place-items: center; }
+.pcard .thumb .play i { width: 46px; height: 46px; border-radius: 50%; background: rgba(0,0,0,.55); display: grid; place-items: center; color: #fff; font-style: normal; font-size: 16px; padding-left: 3px; }
+.pcard .noart { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 14px; color: var(--muted); font-size: 12.5px; font-weight: 600;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 16%, var(--surface-3)), var(--surface-3)); }
+.pcard .noart b { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+.pcard .info { padding: 11px 12px 12px; display: grid; gap: 4px; }
+.pcard .info .t { font-weight: 700; font-size: 14px; line-height: 1.35; }
+.pcard .info .d { font-size: 11.5px; color: var(--accent); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.pcard .info .c { font-size: 12px; color: var(--muted); font-style: italic; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: none; background: rgba(4,6,9,.72); backdrop-filter: blur(4px); padding: 24px; overflow-y: auto; }
+.modal.open { display: block; }
+.sheet { max-width: 1020px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(720px, calc(100vh - 48px)); }
+.sheet.single { grid-template-columns: 1fr; max-width: 720px; }
+.media { background: var(--media-bg); position: relative; display: flex; align-items: center; justify-content: center; min-height: 360px; }
+.media img { max-height: calc(100vh - 120px); width: 100%; object-fit: contain; }
+.media iframe { width: 100%; height: 100%; min-height: 560px; border: 0; }
+.media .noart { color: #aab3bf; text-align: center; padding: 30px; font-size: 14px; max-width: 320px; }
+.media .noart b { display: block; color: #fff; font-size: 16px; margin-bottom: 6px; }
+.media .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #111; font-size: 20px; display: grid; place-items: center; }
+.media .prev { left: 12px; } .media .next { right: 12px; }
+.media .counter { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); }
+.detail { padding: 24px 26px 28px; display: grid; gap: 18px; align-content: start; max-height: calc(100vh - 48px); overflow-y: auto; }
+.detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.detail-head .d { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 4px; }
+.detail-head h2 { font-size: 22px; line-height: 1.25; }
+.close { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2); font-size: 18px; flex: none; display: grid; place-items: center; }
+.day-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+.downloads { display: flex; gap: 8px; flex-wrap: wrap; }
+.rot-list { display: grid; gap: 8px; }
+.rot-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.rot-item .d { font-weight: 800; font-size: 13px; }
+.rot-item .d small { display: block; font-weight: 600; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; }
+.rot-item .t { font-weight: 700; font-size: 14px; text-align: left; background: none; border: 0; color: inherit; padding: 0; cursor: pointer; font-family: inherit; }
+.rot-item .t span { display: block; font-weight: 500; font-size: 12px; color: var(--muted); margin-top: 2px; }
+@media (max-width: 640px) { .rot-item { grid-template-columns: 52px 1fr; } .rot-item .btn { grid-column: 1 / -1; justify-self: start; } }
+.divider { height: 1px; background: var(--line); }
+.arte-box { border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); background: var(--accent-soft); border-radius: 14px; padding: 14px; }
+.arte-help { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.arte-help code { background: var(--surface-3); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.media .broken { color: #aab3bf; text-align: center; padding: 30px; font-size: 13.5px; max-width: 340px; }
+.media .broken b { display: block; color: #fff; font-size: 15px; margin-bottom: 6px; }
+
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 30px); opacity: 0; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; z-index: 80; transition: all .25s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.empty-state { text-align: center; color: var(--muted); padding: 40px 20px; }
+
+#print { display: none; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: sticky; top: 0; z-index: 30; height: auto; flex-direction: column; padding: 12px 16px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .brand { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 0 10px; border-bottom: 0; }
+  .brand img { height: 26px; }
+  .brand small { display: none; }
+  .nav { display: flex; overflow-x: auto; padding: 0 0 10px; gap: 4px; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-group { display: contents; }
+  .nav-label { display: none; }
+  .nav a { white-space: nowrap; padding: 7px 12px; font-size: 13.5px; }
+  .side-foot { grid-template-columns: 1fr auto; padding: 8px 0 10px; }
+  .side-foot .agency, .side-foot .lbl-month { display: none; }
+  .main { padding-top: 18px; }
+  .steps, .home-cards { grid-template-columns: 1fr; }
+  .sheet { grid-template-columns: 1fr; min-height: 0; }
+  .detail { max-height: none; }
+  /* no celular e no tablet a arte fica presa no topo enquanto se lê e comenta, com as setas sempre à mão */
+  .sheet { overflow: clip; }
+  .media:has(> img) { position: sticky; top: -24px; z-index: 3; min-height: 0; height: 46vh; box-shadow: 0 8px 18px rgba(0,0,0,.25); }
+  .media:has(> img) img { max-height: 46vh; height: 100%; }
+  .media iframe { min-height: 70vh; }
+}
+@media (max-width: 600px) {
+  .hero, .cal, .section { padding: 20px 16px; }
+  .grid7 { gap: 4px; }
+  .day { border-radius: 9px; aspect-ratio: 1 / 1.25; }
+  .day .num { font-size: 11px; top: 4px; right: 5px; }
+  .day .fmt, .day .ph { display: none; }
+  .day .foot { left: 4px; bottom: 4px; }
+  .day .more { font-size: 9px; padding: 0 4px; }
+  .wd { font-size: 9.5px; letter-spacing: .04em; }
+  .stats { gap: 14px; }
+  .stat b { font-size: 20px; }
+  .modal { padding: 0; }
+  .sheet { border-radius: 0; border: 0; min-height: 100vh; }
+  .pauta-head { grid-template-columns: 52px 1fr auto; gap: 10px; padding: 12px; }
+  .pauta-head .st-pill { display: none; }
+  .pauta-body { padding: 14px 12px; }
+}
+
+@media print {
+  body { background: #fff; color: #111; font-family: 'Inter Tight', Arial, sans-serif; }
+  .app, .modal, .toast { display: none !important; }
+  #print { display: block; padding: 0 8px; }
+  #print h1 { font-size: 22px; margin: 0 0 4px; }
+  #print .sub { color: #666; font-size: 12px; margin-bottom: 20px; }
+  #print .item { border-top: 2px solid #00579D; padding: 12px 0 16px; break-inside: avoid; }
+  #print .item h3 { margin: 0 0 4px; font-size: 15px; }
+  #print .item .meta { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+  #print .item h4 { margin: 10px 0 2px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #00579D; }
+  #print .item p { margin: 0; white-space: pre-wrap; font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <a href="#/home" aria-label="Início">
+        <img class="logo-dark" src="assets/logo-escuro.png" alt="INA">
+        <img class="logo-light" src="assets/logo-claro.png" alt="INA">
+      </a>
+      <small id="subtitle">Portal Social Media</small>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div class="row-between">
+        <span class="lbl lbl-month">Mês</span>
+        <div class="month">
+          <button class="icon-btn" data-action="month" data-dir="-1" aria-label="Mês anterior">‹</button>
+          <b id="monthLabel"></b>
+          <button class="icon-btn" data-action="month" data-dir="1" aria-label="Próximo mês">›</button>
+        </div>
+      </div>
+      <div class="row-between">
+        <span class="lbl">Tema escuro</span>
+        <button class="switch" id="themeSwitch" role="switch" aria-checked="true" data-action="theme" aria-label="Tema escuro"></button>
+      </div>
+      <div class="agency" id="agency"></div>
+      <div class="sync-row"><span id="syncInfo">Sincronizando…</span><button class="link-btn" data-action="sync">Atualizar agora</button></div>
+      <a class="sair" href="/api/sair">Sair do portal</a>
+    </div>
+  </aside>
+  <main class="main" id="view"></main>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<div id="print"></div>
+
+<script src="config.js"></script>
+<script src="conteudo.js"></script>
+<script src="reciclagem.js"></script>
+<script>
+(function () {
+'use strict';
+
+const C = window.PORTAL_CONFIG || {};
+/* posts de reciclagem (reciclagem.js) entram no portal como posts normais, com id rec-R01... */
+const fmtRec = f => /reel/i.test(f) ? 'Reels' : /carrossel/i.test(f) ? 'Carrossel' : /est[aá]tico/i.test(f) ? 'Estático' : (f || 'Post');
+const RECPOSTS = ((window.RECICLAGEM && window.RECICLAGEM.banco) || []).filter(r => r.data).map(r => {
+  const reel = /reel/i.test(r.formato);
+  return Object.assign({}, r, {
+    id: 'rec-' + r.id, cod: r.id, rec: true, formato: fmtRec(r.formato), formatoOrig: r.formato,
+    editoria: 'Reciclagem · ' + r.editoria, redes: r.redes || ['Instagram'], statusPauta: 'aguardando',
+    tema: r.gancho, objetivo: r.intencao,
+    direcionamento: 'O que reaproveitar: ' + r.reaproveitar + '\nO que refazer: ' + r.refazer + (r.pendencias && r.pendencias !== 'Nenhuma' ? '\nPendências: ' + r.pendencias : ''),
+    copy: reel ? '' : r.estrutura, roteiro: reel ? r.estrutura : '', legenda: r.legenda, arquivos: []
+  });
+});
+const POSTS = (window.PORTAL_POSTS || []).concat(RECPOSTS).sort((a, b) => (a.data + a.id).localeCompare(b.data + b.id));
+POSTS.forEach(p => { p.dataOriginal = p.data; });
+const TODOS_POSTS = POSTS.slice();
+const excluidoInfo = p => { const v = state.fields[p.id] && state.fields[p.id].excluido; if (!v) return null; const [nome, quando] = String(v).split('|'); return { nome, quando }; };
+const postsExcluidos = () => TODOS_POSTS.filter(excluidoInfo);
+/* data editável: o campo "data" salvo no portal substitui a data do calendário */
+function aplicarDatas() {
+  TODOS_POSTS.forEach(p => { const d = state.fields[p.id] && state.fields[p.id].data; p.data = /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d : p.dataOriginal; });
+  // posts excluídos saem de todas as telas (ficam na lixeira, em Pautas do mês)
+  POSTS.length = 0; TODOS_POSTS.filter(p => !excluidoInfo(p)).forEach(p => POSTS.push(p));
+  POSTS.sort((a, b) => (a.data + a.id).localeCompare(b.data + b.id));
+}
+function dataBox(p) {
+  return '<div class="field"><div class="field-label">Data de publicação <em>' + (p.data !== p.dataOriginal ? 'alterada' : 'editável') + '</em></div>' +
+    '<input type="date" class="data-in" data-pdata="' + esc(p.id) + '" value="' + esc(p.data || '') + '">' + '</div>';
+}
+const SLUG = C.slug || 'ina-aero';
+const DEMO = !(C.supabaseUrl && C.supabaseKey);
+const DESIGN = (function () {
+  let t = null;
+  try { t = new URLSearchParams(location.search).get('design'); } catch (e) {}
+  return !!(C.codigoDesigner && t === C.codigoDesigner);
+})();
+const LS_KEY = 'ina-portal-' + SLUG;
+
+const STATUS = [
+  { k: 'aguardando', l: 'Aguardando', c: 'var(--st-aguardando)' },
+  { k: 'ajustes', l: 'Em ajustes', c: 'var(--st-ajustes)' },
+  { k: 'aprovado', l: 'Aprovado', c: 'var(--st-aprovado)' },
+  { k: 'agendado', l: 'Agendado', c: 'var(--st-agendado)' },
+  { k: 'concluido', l: 'Concluído', c: 'var(--st-concluido)' },
+  { k: 'reprovado', l: 'Não aprovado', c: 'var(--st-reprovado)' }
+];
+/* status só da pauta: "Pauta aprovada" manda o post direto para a fila do designer */
+const ST_PAUTA_OK = { k: 'pauta_ok', l: 'Pauta aprovada', c: 'var(--st-pautaok)' };
+const PAUTA_STATUS = [STATUS[0], STATUS[1], ST_PAUTA_OK, STATUS[2], STATUS[5]];
+const ST = Object.fromEntries(STATUS.concat([ST_PAUTA_OK]).map(s => [s.k, s]));
+const CATS = [
+  { k: 'criativos', l: 'Criativos', route: 'criativos' },
+  { k: 'videos', l: 'Vídeos', route: 'videos' },
+  { k: 'stories', l: 'Stories', route: 'stories' }
+];
+const WD = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+const WD_LONG = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+function parseDate(s) { const [y, m, d] = s.split('-').map(Number); return { y, m: m - 1, d, wd: new Date(y, m - 1, d).getDay() }; }
+const ddmm = s => { const p = parseDate(s); return String(p.d).padStart(2, '0') + '/' + String(p.m + 1).padStart(2, '0'); };
+const fullDate = s => { const p = parseDate(s); return ddmm(s) + '/' + p.y + ' · ' + WD_LONG[p.wd]; };
+function catOf(p) {
+  const f = (p.formato || '').toLowerCase();
+  if (f.includes('story')) return 'stories';
+  if (f.includes('reel') || f.includes('vídeo') || f.includes('video')) return 'videos';
+  return 'criativos';
+}
+/* Arquivos do post: o que o designer colou no portal (campo "arquivos") tem
+   prioridade sobre a lista do conteudo.js. Aceita links do Drive ou IDs, um por linha.
+   "video" no início da linha força o tipo vídeo (ex.: Story em vídeo). */
+function driveId(line) {
+  const s = line.trim();
+  let m = s.match(/\/d\/([\w-]{15,})/) || s.match(/[?&]id=([\w-]{15,})/);
+  if (m) return m[1];
+  m = s.match(/(^|\s)([\w-]{20,})$/);
+  return m ? m[2] : null;
+}
+function parseArquivos(text, isVid) {
+  return String(text || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const id = driveId(l); if (!id) return null;
+    return { id, tipo: /^v[ií]deo\b/i.test(l) || isVid ? 'video' : 'imagem' };
+  }).filter(Boolean);
+}
+function filesOf(p) {
+  const isVid = catOf(p) === 'videos';
+  const fromPortal = state.fields[p.id] && state.fields[p.id].arquivos;
+  if (fromPortal != null && fromPortal !== '') {
+    const v = (state.arqVer && state.arqVer[p.id] || 0).toString(36) + CARGA;
+    return parseArquivos(fromPortal, isVid).map(f => Object.assign(f, { v }));
+  }
+  return (p.arquivos || []).filter(Boolean).map(a => {
+    if (typeof a !== 'string') return a;
+    // caminho de arquivo hospedado no próprio portal (ex.: assets/stories/...)
+    if (/[\/.]/.test(a)) return { url: a, tipo: /\.(mp4|mov|webm)$/i.test(a) ? 'video' : 'imagem' };
+    return { id: a, tipo: isVid ? 'video' : 'imagem' };
+  });
+}
+/* CARGA + versão no fim do endereço: o navegador não reaproveita uma imagem antiga do cache
+   quando o designer troca a arte dentro do mesmo arquivo do Drive (mesmo link, nova versão). */
+const CARGA = '-' + Date.now().toString(36);
+const imgUrl = (id, w, v) => 'https://lh3.googleusercontent.com/d/' + id + '=w' + (w || 1200) + (v ? '?v=' + v : '');
+const vidThumb = (id, v) => 'https://drive.google.com/thumbnail?id=' + id + '&sz=w800' + (v ? '&v=' + v : '');
+const vidEmbed = id => 'https://drive.google.com/file/d/' + id + '/preview';
+const dlUrl = id => 'https://drive.google.com/uc?export=download&id=' + id;
+const thumbOf = f => f.url ? f.url : f.tipo === 'video' ? vidThumb(f.id, f.v) : imgUrl(f.id, 600, f.v);
+const srcOf = f => f.url ? f.url : imgUrl(f.id, 1600, f.v);
+const dlOf = f => f.url ? f.url : dlUrl(f.id);
+const dlAttr = f => f.url ? ' download' : ' target="_blank" rel="noopener"';
+
+/* ---------------- state ---------------- */
+const state = { status: {}, comments: {}, fields: {} };
+const ui = { route: 'home', cat: 'criativos', ppFilter: 'todas', open: {}, slide: 0, modalPost: null, modalPosts: null };
+
+function pickInitialMonth() {
+  const now = new Date();
+  const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  if (POSTS.some(p => p.data.startsWith(ym)) || !POSTS.length) return { y: now.getFullYear(), m: now.getMonth() };
+  const last = parseDate(POSTS[POSTS.length - 1].data);
+  return { y: last.y, m: last.m };
+}
+ui.month = pickInitialMonth();
+const monthPrefix = () => ui.month.y + '-' + String(ui.month.m + 1).padStart(2, '0');
+const postsOfMonth = () => POSTS.filter(p => p.data.startsWith(monthPrefix()));
+const postById = id => POSTS.find(p => p.id === id);
+/* banco de reciclagem: cada item vira um "post" com id rec-R01... para usar status, comentários e edição */
+const REC = POSTS.filter(p => p.rec);
+const recById = id => REC.find(r => r.id === id);
+const stRec = r => stPauta(r);
+
+const getField = (p, name) => (state.fields[p.id] && name in state.fields[p.id]) ? state.fields[p.id][name] : (p[name] || '');
+const stCriativo = p => state.status[p.id] || 'aguardando';
+const stPauta = p => state.status['pp-' + p.id] || p.statusPauta || 'aguardando';
+const pautaAvaliada = p => stPauta(p) !== 'aguardando' || !!(state.fields['pp-' + p.id] && state.fields['pp-' + p.id].liberado_naves);
+
+/* ---------------- storage (Supabase ou local) ---------------- */
+const HEADERS = { apikey: C.supabaseKey, Authorization: 'Bearer ' + C.supabaseKey, 'Content-Type': 'application/json' };
+function localLoad() {
+  try { const d = JSON.parse(lsGet(LS_KEY, '{}')); state.status = d.status || {}; state.comments = d.comments || {}; state.fields = d.fields || {}; } catch (e) {}
+}
+function localSave() { lsSet(LS_KEY, JSON.stringify(state)); }
+
+async function loadAll(silencioso) {
+  if (DEMO) { localLoad(); return; }
+  const q = '?client_slug=eq.' + encodeURIComponent(SLUG);
+  const get = path => fetch(C.supabaseUrl + '/rest/v1/' + path, { headers: HEADERS }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  try {
+    const [st, cm, fl] = await Promise.all([
+      get('post_status' + q + '&select=post_key,status'),
+      get('post_comments' + q + '&select=id,post_key,comment_text,created_at,edited_at,autor_hash&order=created_at.asc')
+        .catch(() => get('post_comments' + q + '&select=id,post_key,comment_text,created_at&order=created_at.asc')),
+      get('post_fields' + q + '&select=post_key,field_name,field_value,updated_at')
+    ]);
+    const s = {}, c = {}, f = {};
+    st.forEach(r => { s[r.post_key] = r.status; });
+    cm.forEach(r => { (c[r.post_key] = c[r.post_key] || []).push(parseComment(r)); });
+    const v = {};
+    fl.forEach(r => { (f[r.post_key] = f[r.post_key] || {})[r.field_name] = r.field_value; if (r.field_name === 'arquivos' && r.updated_at) v[r.post_key] = Date.parse(r.updated_at) || 0; });
+    state.status = s; state.comments = c; state.fields = f; state.arqVer = v;
+    aplicarDatas();
+  } catch (e) {
+    if (!silencioso) toast('Não consegui carregar os dados salvos. Verifique a conexão.');
+  }
+}
+/* Identidade de quem comenta: um código aleatório guardado neste navegador.
+   O banco guarda só o "hash" desse código; editar ou apagar exige o código original,
+   então cada pessoa só mexe nos próprios comentários. */
+let MY_TOKEN = lsGet('ina-autor-token', '');
+if (!MY_TOKEN) {
+  const a = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => { a[i] = Math.random() * 256; });
+  MY_TOKEN = [...a].map(b => b.toString(16).padStart(2, '0')).join(''); lsSet('ina-autor-token', MY_TOKEN);
+}
+let MY_HASH = '';
+async function sha256(t) {
+  if (!(window.crypto && crypto.subtle)) return '';
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function splitAutor(text) {
+  const i = text.indexOf('::');
+  return i > 0 && i < 60 ? { autor: text.slice(0, i), texto: text.slice(i + 2) } : { autor: '', texto: text };
+}
+function parseComment(r) {
+  const s = splitAutor(r.comment_text || '');
+  return { id: r.id, autor: s.autor, texto: s.texto, ts: r.created_at, edited: !!r.edited_at, mine: !!(MY_HASH && r.autor_hash === MY_HASH) };
+}
+async function rpc(fn, body) {
+  const r = await fetch(C.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', headers: HEADERS, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function remote(table, body, upsert) {
+  const h = Object.assign({}, HEADERS, upsert ? { Prefer: 'resolution=merge-duplicates,return=minimal' } : { Prefer: 'return=minimal' });
+  const r = await fetch(C.supabaseUrl + '/rest/v1/' + table, { method: 'POST', headers: h, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(r.status);
+}
+async function saveStatus(key, val) {
+  state.status[key] = val;
+  if (DEMO) return localSave();
+  try { await remote('post_status', { client_slug: SLUG, post_key: key, status: val, updated_at: new Date().toISOString() }, true); }
+  catch (e) { toast('Não foi possível salvar o status. Tente de novo.'); }
+}
+async function saveField(id, name, val) {
+  (state.fields[id] = state.fields[id] || {})[name] = val;
+  if (DEMO) { localSave(); return true; }
+  try { await remote('post_fields', { client_slug: SLUG, post_key: id, field_name: name, field_value: val, updated_at: new Date().toISOString() }, true); return true; }
+  catch (e) { toast('Não foi possível salvar o texto. Tente de novo.'); return false; }
+}
+const joinAutor = (autor, texto) => (autor ? autor.replace(/::/g, ':') + '::' : '') + texto;
+async function addComment(key, autor, texto) {
+  const c = { id: DEMO ? 'local-' + Date.now() : null, autor, texto, ts: new Date().toISOString(), mine: true };
+  (state.comments[key] = state.comments[key] || []).push(c);
+  if (DEMO) return localSave();
+  try {
+    const h = Object.assign({}, HEADERS, { Prefer: 'return=representation' });
+    const send = withHash => fetch(C.supabaseUrl + '/rest/v1/post_comments?select=id', { method: 'POST', headers: h,
+      body: JSON.stringify(Object.assign({ client_slug: SLUG, post_key: key, comment_text: joinAutor(autor, texto) }, withHash ? { autor_hash: MY_HASH || null } : {})) });
+    let r = await send(true);
+    if (r.status === 400) { r = await send(false); c.mine = false; } // banco ainda sem a coluna autor_hash
+    if (!r.ok) throw new Error(r.status);
+    const rows = await r.json(); c.id = rows[0] && rows[0].id;
+  } catch (e) { toast('Não foi possível enviar o comentário. Tente de novo.'); }
+}
+function findComment(key, id) { return (state.comments[key] || []).find(c => String(c.id) === String(id)); }
+async function editComment(key, id, texto) {
+  const c = findComment(key, id); if (!c || !c.mine) return false;
+  if (!DEMO) {
+    try { const ok = await rpc('editar_comentario', { p_id: Number(id), p_token: MY_TOKEN, p_texto: joinAutor(c.autor, texto) }); if (!ok) throw new Error('negado'); }
+    catch (e) { toast('Não foi possível editar o comentário.'); return false; }
+  }
+  c.texto = texto; c.edited = true; if (DEMO) localSave(); return true;
+}
+async function deleteComment(key, id) {
+  const c = findComment(key, id); if (!c || !c.mine) return false;
+  if (!DEMO) {
+    try { const ok = await rpc('apagar_comentario', { p_id: Number(id), p_token: MY_TOKEN }); if (!ok) throw new Error('negado'); }
+    catch (e) { toast('Não foi possível apagar o comentário.'); return false; }
+  }
+  state.comments[key] = state.comments[key].filter(x => x !== c); if (DEMO) localSave(); return true;
+}
+
+/* ---------------- UI bits ---------------- */
+let toastT;
+function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 2600); }
+
+/* ---------- aviso ao designer no Google Chat ----------
+   Dispara quando o post fica "Em ajustes" ou "Não aprovado" E há um comentário explicando.
+   - marcou o status e já havia comentário recente (30 min) → avisa na hora
+   - marcou o status sem comentário → fica pendente e avisa quando o comentário for enviado
+   O envio é feito pelo Supabase (função avisar_designer); a URL do webhook não fica no site. */
+const AVISO_ST = ['ajustes', 'reprovado'];
+const postOfKey = key => postById(key.replace(/^pp-/, '')) || recById(key);
+const detalheDe = p => p.data ? (p.formato || 'Post') + ' · ' + ddmm(p.data) : 'Reciclagem ' + p.cod + ' · ' + (p.formato || 'Post');
+async function avisarDesigner(key, comentario) {
+  if (DEMO) return false;
+  const p = postOfKey(key); if (!p) return false;
+  try {
+    const r = await rpc('avisar_designer', { p_slug: SLUG, p_post_key: key, p_titulo: getField(p, 'tema'),
+      p_detalhe: detalheDe(p), p_autor: comentario.autor || '', p_comentario: comentario.texto || '' });
+    if (r === 'ok') { toast('Designer avisado no Google Chat', 3500); return true; }
+    return false;
+  } catch (e) { return false; }
+}
+async function avisarArteNova(p, ajuste) {
+  if (DEMO) return;
+  const n = filesOf(p).length;
+  try {
+    const r = await rpc('avisar_arte_nova', { p_slug: SLUG, p_post_key: p.id, p_titulo: getField(p, 'tema'),
+      p_detalhe: detalheDe(p), p_qtd: n, p_ajuste: !!ajuste });
+    if (r === 'ok') toast('Equipe avisada no Google Chat', 3500);
+  } catch (e) {}
+}
+/* ---------- aprovação por comentário (Ivaldo) ----------
+   Cada aprovador tem um link pessoal: ?aprovador=CÓDIGO. O código fica guardado neste
+   navegador; o nome vem do banco (o site não conhece a lista de códigos).
+   Comentário com a palavra "aprovado" (e sem "não aprovado") → status Aprovado + aviso no Chat. */
+/* O último link pessoal aberto define quem está comentando neste navegador:
+   abrir um link de revisor apaga o código de aprovador guardado (e vice-versa). */
+const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
+(function () {
+  let a = null, r = null;
+  try { const q = new URLSearchParams(location.search); a = q.get('aprovador'); r = q.get('revisor'); } catch (e) {}
+  if (a) { lsSet('ina-aprovador', a); lsDel('ina-revisor'); lsDel('ina-nome'); }
+  else if (r) { lsSet('ina-revisor', r); lsDel('ina-aprovador'); lsDel('ina-nome'); }
+})();
+const APROVADOR_CODE = lsGet('ina-aprovador', '');
+let APROVADOR_NOME = '';
+/* ---------- revisão interna (David, Andrés e Beatriz) ----------
+   Link pessoal ?revisor=CÓDIGO. Comentário com "aprovado" libera o post para a aprovação
+   do Ivaldo (coluna Aprovação Ivaldo do quadro) e avisa o Ivaldo no Google Chat. */
+const REVISOR_CODE = lsGet('ina-revisor', '');
+let REVISOR_NOME = '';
+async function carregarRevisor() {
+  if (DEMO || !REVISOR_CODE) return;
+  try { const n = await rpc('quem_revisa', { p_codigo: REVISOR_CODE }); if (n) { REVISOR_NOME = n; if (!APROVADOR_NOME) lsSet('ina-nome', n); } } catch (e) {}
+}
+/* só a Beatriz libera o criativo para o Ivaldo; David e Andrés revisam e aprovam pautas */
+const podeLiberar = () => /^beatriz$/i.test((REVISOR_NOME || '').trim());
+const liberadoInfo = key => { const v = state.fields[key] && state.fields[key].liberado_naves; if (!v) return null; const [nome, quando] = v.split('|'); return { nome, quando }; };
+async function tentarLiberar(key, comentario) {
+  if (DEMO || !REVISOR_NOME || !ehAprovacao(comentario.texto)) return false;
+  if (!key.startsWith('pp-') && !podeLiberar()) return false;
+  const p = postOfKey(key); if (!p) return false;
+  try {
+    const r = await rpc('liberar_para_naves', { p_slug: SLUG, p_post_key: key, p_codigo: REVISOR_CODE,
+      p_titulo: getField(p, 'tema'), p_detalhe: detalheDe(p), p_comentario: comentario.texto });
+    if (typeof r === 'string' && r.startsWith('ok')) {
+      (state.fields[key] = state.fields[key] || {}).liberado_naves = REVISOR_NOME + '|' + new Date().toISOString();
+      if (key.startsWith('pp-')) state.status[key] = 'pauta_ok';
+      toast(key.startsWith('pp-') ? 'Pauta aprovada · vai para a fila do designer' : 'Liberado para o Ivaldo · ele foi avisado no Chat', 4000);
+      refreshAfterComment(); renderNav(); return true;
+    }
+  } catch (e) {}
+  return false;
+}
+async function carregarAprovador() {
+  if (DEMO || !APROVADOR_CODE) return;
+  try { const n = await rpc('quem_aprova', { p_codigo: APROVADOR_CODE }); if (n) { APROVADOR_NOME = n; lsSet('ina-nome', n); } } catch (e) {}
+}
+function ehAprovacao(texto) {
+  const t = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return /\baprovad[oa]s?\b/.test(t) && !/\bnao\s+(esta\s+|foi\s+|ficou\s+)?aprovad/.test(t);
+}
+function mostrarConfirmacaoAprovacao(form, liberar) {
+  if (form.querySelector('.aprov-confirm')) return;
+  const key = form.dataset.cform; const p = postOfKey(key);
+  const tipo = key.startsWith('pp-') ? 'da pauta' : 'do criativo';
+  const box = document.createElement('div'); box.className = 'aprov-confirm'; box.setAttribute('role', 'alertdialog');
+  if (liberar && key.startsWith('pp-')) {
+    box.innerHTML = '<b>Aprovar a pauta internamente?</b><p>Este comentário aprova a pauta <strong>' + esc(p ? getField(p, 'tema') : '') + '</strong> e manda o post para a fila do <b>Designer</b>. A equipe é avisada no Google Chat.</p>' +
+      '<div class="aprov-actions"><button class="btn primary sm" data-action="aprov-sim" data-liberar="1">Sim, aprovar a pauta</button><button class="btn sm" data-action="aprov-nao">Só comentar</button><button class="link-btn" data-action="aprov-cancel">Cancelar</button></div>';
+    form.querySelector('[data-action="comment"]').disabled = true; form.querySelector('.field-actions').before(box); box.querySelector('[data-action="aprov-sim"]').focus(); return;
+  }
+  if (liberar) {
+    box.innerHTML = '<b>Liberar para a aprovação do Ivaldo?</b><p>Este comentário vai passar ' + (key.startsWith('pp-') ? 'a pauta' : 'o criativo') + ' <strong>' + esc(p ? getField(p, 'tema') : '') + '</strong> para a coluna <b>Aprovação Ivaldo</b> e avisar o Ivaldo no Google Chat para aprovar. O status continua "Aguardando" até ele aprovar.</p>' +
+      '<div class="aprov-actions"><button class="btn primary sm" data-action="aprov-sim" data-liberar="1">Sim, liberar e enviar</button><button class="btn sm" data-action="aprov-nao">Só comentar</button><button class="link-btn" data-action="aprov-cancel">Cancelar</button></div>';
+    form.querySelector('[data-action="comment"]').disabled = true; form.querySelector('.field-actions').before(box); box.querySelector('[data-action="aprov-sim"]').focus(); return;
+  }
+  box.innerHTML = '<b>Confirmar aprovação?</b><p>Este comentário vai mudar o status ' + tipo + ' <strong>' + esc(p ? getField(p, 'tema') : '') + '</strong> para <span class="aprov-pill">' + dot('aprovado') + 'APROVADO</span> e avisar a equipe no Google Chat.</p>' +
+    '<div class="aprov-actions"><button class="btn primary sm" data-action="aprov-sim">Sim, aprovar e enviar</button><button class="btn sm" data-action="aprov-nao">Só comentar, sem aprovar</button><button class="link-btn" data-action="aprov-cancel">Cancelar</button></div>';
+  form.querySelector('[data-action="comment"]').disabled = true;
+  form.querySelector('.field-actions').before(box);
+  box.querySelector('[data-action="aprov-sim"]').focus();
+}
+async function tentarAprovar(key, comentario) {
+  if (DEMO || !APROVADOR_NOME || !ehAprovacao(comentario.texto)) return false;
+  const p = postOfKey(key); if (!p) return false;
+  try {
+    const r = await rpc('aprovar_por_comentario', { p_slug: SLUG, p_post_key: key, p_codigo: APROVADOR_CODE,
+      p_titulo: getField(p, 'tema'), p_detalhe: detalheDe(p), p_comentario: comentario.texto });
+    if (typeof r === 'string' && r.startsWith('ok')) {
+      state.status[key] = 'aprovado';
+      toast('Post aprovado por ' + APROVADOR_NOME + ' · equipe avisada no Chat', 4000);
+      refreshAfterComment(); renderNav();
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+async function aposMudarStatus(key, val) {
+  if (DEMO || !AVISO_ST.includes(val)) return;
+  const last = (state.comments[key] || []).slice(-1)[0];
+  const recente = last && last.ts && (Date.now() - new Date(last.ts).getTime()) < 30 * 60 * 1000;
+  if (recente) { await avisarDesigner(key, last); await saveField(key, 'aviso_pendente', ''); }
+  else { await saveField(key, 'aviso_pendente', '1'); toast('Escreva nos comentários o que precisa ajustar: o designer é avisado quando você enviar.', 6000); }
+}
+async function aposComentar(key, comentario) {
+  if (DEMO) return;
+  const pend = state.fields[key] && state.fields[key].aviso_pendente === '1';
+  if (pend && AVISO_ST.includes(state.status[key])) { if (await avisarDesigner(key, comentario)) await saveField(key, 'aviso_pendente', ''); }
+}
+const dot = k => '<i class="dot" style="background:' + ST[k].c + '"></i>';
+const stPill = k => '<span class="st-pill">' + dot(k) + esc(ST[k].l) + '</span>';
+/* post que sai no Instagram e no LinkedIn (mesmo tema, um card só) */
+const multiRede = p => (p.redes || []).length > 1 && (p.redes || []).includes('LinkedIn');
+/* Etiquetas no estilo Trello: lista única (post_key "__etiquetas", campo "lista") e, em cada post, o campo "etiquetas" com os ids */
+const ETQ_CORES = ['#4BCE97', '#F5CD47', '#FEA362', '#F87168', '#9F8FEF', '#579DFF', '#6CC3E0', '#94C748', '#E774BB', '#8590A2'];
+/* etiquetas de base: formato, editoria e redes de cada post viram etiquetas editáveis */
+const etqSlug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ETQ_COR_REDE = { instagram: '#E774BB', linkedin: '#579DFF' };
+const ETQ_BASE = (() => { const m = new Map(); const add = (n, c) => { if (!n) return; const id = 'b-' + etqSlug(n); if (!m.has(id)) m.set(id, { id, n, c }); };
+  POSTS.forEach(p => { add(p.formato, '#FEA362'); add(p.editoria, '#F5CD47'); (p.redes || []).forEach(r => add(r, ETQ_COR_REDE[etqSlug(r)] || '#8590A2')); });
+  return [...m.values()]; })();
+const etqGuardadas = () => { try { const v = JSON.parse((state.fields.__etiquetas || {}).lista || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
+const etqTodas = () => { const g = etqGuardadas(); return g.concat(ETQ_BASE.filter(b => !g.some(x => x.id === b.id))); }; // inclui as excluídas (del)
+const etqLista = () => etqTodas().filter(e => !e.del);
+const etqPadrao = p => [p.formato, p.editoria].concat(p.redes || []).filter(Boolean).map(n => 'b-' + etqSlug(n));
+const etqIds = p => { const f = state.fields[p.id]; if (f && f.etiquetas != null) return String(f.etiquetas).split(',').map(x => x.trim()).filter(Boolean); return etqPadrao(p); };
+const tagsOf = p => { const L = etqLista(); const ids = etqIds(p); return L.filter(e => ids.includes(e.id)).concat(
+  String(getField(p, 'tags') || '').split(/[,\n]/).map(t => t.trim()).filter(Boolean).filter(n => !L.some(e => ids.includes(e.id) && e.n.toLowerCase() === n.toLowerCase())).map(n => ({ id: '', n, c: '#8590A2' }))); };
+async function etqSalvarLista(L) { const t = etqTodas(); const ids = new Set(L.map(e => e.id)); return saveField('__etiquetas', 'lista', JSON.stringify(L.concat(t.filter(e => e.del && !ids.has(e.id))))); }
+async function etqMigrar(p) { // tags antigas digitadas no campo de texto viram etiquetas de verdade
+  const velhas = String(getField(p, 'tags') || '').split(/[,\n]/).map(t => t.trim()).filter(Boolean); if (!velhas.length) return;
+  const L = etqLista(); const ids = etqIds(p);
+  velhas.forEach((n, i) => { let e = L.find(x => x.n.toLowerCase() === n.toLowerCase()); if (!e) { e = { id: 'e' + Date.now().toString(36) + i, n, c: ETQ_CORES[L.length % ETQ_CORES.length] }; L.push(e); } if (!ids.includes(e.id)) ids.push(e.id); });
+  await etqSalvarLista(L); await saveField(p.id, 'etiquetas', ids.join(',')); await saveField(p.id, 'tags', '');
+}
+function etqBox(p) {
+  const tg = tagsOf(p), st = ui.etq && ui.etq.id === p.id ? ui.etq : null;
+  let pop = '';
+  if (st && st.modo === 'lista') {
+    const ids = etqIds(p);
+    pop = '<div class="etq-pop"><h4>Etiquetas</h4><input type="text" data-etqbusca placeholder="Buscar etiquetas…">' +
+      (etqLista().map(e => '<div class="etq-item" data-etqnome-item="' + esc(e.n.toLowerCase()) + '"><button class="etq-chip" style="background:' + esc(e.c) + '" data-action="etq-toggle" data-id="' + esc(p.id) + '" data-eid="' + esc(e.id) + '"><span>' + esc(e.n) + '</span><span>' + (ids.includes(e.id) ? '✓' : '') + '</span></button><button class="etq-ic" data-action="etq-edit" data-id="' + esc(p.id) + '" data-eid="' + esc(e.id) + '" aria-label="Editar etiqueta">✎</button></div>').join('') || '<div style="font-size:12px;color:var(--faint)">Nenhuma etiqueta criada ainda.</div>') +
+      '<div class="etq-acts"><button class="btn sm" data-action="etq-new" data-id="' + esc(p.id) + '">+ Criar nova etiqueta</button><button class="link-btn" data-action="etq-close">Fechar</button></div></div>';
+  } else if (st) {
+    const e = st.modo === 'editar' ? etqLista().find(x => x.id === st.eid) : null;
+    const cor = st.cor || (e && e.c) || ETQ_CORES[0];
+    pop = '<div class="etq-pop"><h4>' + (e ? 'Editar etiqueta' : 'Criar etiqueta') + '</h4>' +
+      '<div class="etq-row"><span class="etq-chip" style="background:' + esc(cor) + '">' + esc(st.nome != null ? st.nome || 'Prévia' : (e ? e.n : 'Prévia')) + '</span></div>' +
+      '<input type="text" data-etqnome maxlength="40" placeholder="Nome da etiqueta" value="' + esc(st.nome != null ? st.nome : (e ? e.n : '')) + '">' +
+      '<div class="etq-pal">' + ETQ_CORES.map(c => '<button style="background:' + c + '" class="' + (c === cor ? 'on' : '') + '" data-action="etq-cor" data-id="' + esc(p.id) + '" data-c="' + c + '" aria-label="Cor ' + c + '"></button>').join('') + '</div>' +
+      '<div class="etq-acts"><button class="btn primary sm" data-action="etq-save" data-id="' + esc(p.id) + '">' + (e ? 'Salvar' : 'Criar') + '</button>' +
+      (e ? '<button class="btn sm" data-action="etq-del" data-id="' + esc(p.id) + '">Excluir</button>' : '') +
+      '<button class="link-btn" data-action="etq-back" data-id="' + esc(p.id) + '">Voltar</button></div></div>';
+  }
+  return '<div class="field" data-etqwrap="' + esc(p.id) + '"><div class="field-label">Etiquetas <em>clique para editar</em></div><div class="etq-row">' +
+    tg.map(t => '<button class="etq-chip" style="background:' + esc(t.c) + '" data-action="etq-open" data-id="' + esc(p.id) + '">' + esc(t.n) + '</button>').join('') +
+    '<button class="etq-add" data-action="etq-open" data-id="' + esc(p.id) + '">' + (tg.length ? '+' : '+ Adicionar etiqueta') + '</button></div>' + pop + '</div>';
+}
+function etqRefresh(p) {
+  document.querySelectorAll('[data-etqwrap="' + CSS.escape(p.id) + '"]').forEach(w => { w.outerHTML = etqBox(p); });
+  document.querySelectorAll('.detail .chips, [data-pauta="' + CSS.escape(p.id) + '"] .chips').forEach(ch => { if (ch.closest('.detail') ? ui.modalPost === p.id : true) ch.outerHTML = chipsFor(p); });
+  const n = document.querySelector('[data-etqwrap="' + CSS.escape(p.id) + '"] [data-etqnome]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+}
+function chipsFor(p) {
+  return '<div class="chips">' +
+    tagsOf(p).map(t => '<span class="chip etq" style="background:' + esc(t.c) + '">' + esc(t.n) + '</span>').join('') + '</div>';
+}
+function statusButtons(key, current) {
+  const trava = !APROVADOR_NOME;
+  const lib = liberadoInfo(key);
+  return '<div class="status-row">' + (key.startsWith('pp-') ? PAUTA_STATUS : STATUS).map(s => {
+    const bloq = trava && s.k === 'aprovado' && current !== 'aprovado';
+    return '<button class="st-btn' + (current === s.k ? ' on' : '') + (bloq ? ' locked' : '') + '" style="--c:' + s.c + '" data-action="status" data-key="' + esc(key) + '" data-val="' + s.k + '"' +
+      (bloq ? ' aria-disabled="true" title="Só o Ivaldo aprova"' : '') + '>' + (bloq ? '🔒 ' : '<i class="dot"></i>') + esc(s.l) + '</button>';
+  }).join('') + '</div>' +
+  (lib && current !== 'aprovado' ? (key.startsWith('pp-')
+    ? '<div class="lib-note">📝 Pauta aprovada internamente por <b>' + esc(lib.nome) + '</b>' + (lib.quando ? ' em ' + new Date(lib.quando).toLocaleDateString('pt-BR') : '') + '. Já está na fila do designer.</div>'
+    : '<div class="lib-note">🔵 Liberado para o Ivaldo por <b>' + esc(lib.nome) + '</b>' + (lib.quando ? ' em ' + new Date(lib.quando).toLocaleDateString('pt-BR') : '') + '. Aguardando o Ivaldo.</div>') : '') +
+  (trava ? '<div class="lock-note">"Aprovado" é exclusivo do Ivaldo.</div>' : '');
+}
+function fieldBox(p, name, label, opts) {
+  opts = opts || {};
+  const val = getField(p, name);
+  if (opts.readonly) {
+    if (!val) return '';
+    return '<div class="field"><div class="field-label">' + esc(label) + '</div><div class="readbox">' + esc(val) + '</div></div>';
+  }
+  const rows = opts.rows === 1 ? 1 : Math.min(14, Math.max(opts.rows || 3, val.split('\n').length + 1));
+  return '<div class="field" data-fieldwrap>' +
+    '<div class="field-label">' + esc(label) + (opts.count ? '<em data-count>' + val.length + ' caracteres</em>' : '<em>editável</em>') + '</div>' +
+    '<textarea' + (opts.rows === 1 ? ' class="one"' : '') + ' rows="' + rows + '" data-field="' + name + '" data-id="' + esc(p.id) + '" placeholder="' + esc(opts.placeholder || 'Sem texto ainda') + '">' + esc(val) + '</textarea>' +
+    '<div class="field-actions"><span class="saved" data-saved>Salvo ✓</span><button class="btn sm" data-action="save-field" disabled>Salvar</button></div>' +
+    '</div>';
+}
+function arteBox(p) {
+  const saved = state.fields[p.id] && state.fields[p.id].arquivos;
+  const val = saved != null ? saved : (p.arquivos || []).map(a => typeof a === 'string' ? a : a.id).join('\n');
+  const n = filesOf(p).length;
+  return '<div class="field arte-box" data-fieldwrap>' +
+    '<div class="field-label">Arte do post <em>' + (n ? n + (n > 1 ? ' arquivos' : ' arquivo') : 'nenhum arquivo') + '</em></div>' +
+    '<div class="arte-help">Cole os links do Google Drive, <b>um por linha, na ordem dos slides</b>. A pasta precisa estar como "Qualquer pessoa com o link". Story em vídeo: escreva <code>video</code> antes do link. Ao salvar, o criativo volta para "Aguardando" e a equipe já vê a arte.</div>' +
+    '<textarea rows="3" data-field="arquivos" data-id="' + esc(p.id) + '" placeholder="https://drive.google.com/file/d/.../view">' + esc(val) + '</textarea>' +
+    '<div class="field-actions"><span class="saved" data-saved style="visibility:hidden">Salvo ✓</span><button class="btn primary sm" data-action="save-field" disabled>Salvar</button></div>' +
+    '</div>';
+}
+function commentsBlock(key) {
+  const list = state.comments[key] || [];
+  const nome = APROVADOR_NOME || lsGet('ina-nome', '');
+  return '<div class="field"><div class="field-label">Comentários <em>' + list.length + '</em></div>' +
+    '<div class="comments">' + (list.length ? list.map(c => {
+      const d = c.ts ? new Date(c.ts).toLocaleDateString('pt-BR') : '';
+      const own = c.mine && c.id != null;
+      return '<div class="comment" data-cid="' + esc(c.id) + '" data-ckey="' + esc(key) + '"><div class="meta">' + (c.autor ? '<b>' + esc(c.autor) + '</b> · ' : '') + esc(d) + (c.edited ? ' · editado' : '') +
+        (own ? '<span class="c-actions"><button class="link-btn" data-action="c-edit">Editar</button><button class="link-btn danger" data-action="c-del">Apagar</button></span>' : '') +
+        '</div><p>' + esc(c.texto) + '</p></div>';
+    }).join('') : '<div class="no-comments">Nenhum comentário ainda.</div>') + '</div>' +
+    '<div class="comment-form" data-cform="' + esc(key) + '">' +
+    (APROVADOR_NOME ? '<div class="aprovador-tag">✓ Comentando como <b>' + esc(APROVADOR_NOME) + '</b> (aprovador). Escreva "aprovado" para aprovar este post. <a href="#" data-action="sair-link" class="sair-link">Não é você?</a></div><input type="hidden" data-cname value="' + esc(nome) + '">'
+      : REVISOR_NOME ? '<div class="aprovador-tag revisor">✓ Comentando como <b>' + esc(REVISOR_NOME) + '</b> (revisão interna). ' + (podeLiberar() ? 'Escreva "aprovado" para aprovar a pauta (vai para o design) ou o criativo (vai para o Ivaldo).' : 'Escreva "aprovado" para aprovar a pauta (vai para o design). Quem libera o criativo para o Ivaldo é a Beatriz.') + ' <a href="#" data-action="sair-link" class="sair-link">Não é você?</a></div><input type="hidden" data-cname value="' + esc(REVISOR_NOME) + '">'
+      : '<input type="text" data-cname placeholder="Seu nome" value="' + esc(nome) + '" maxlength="40">') +
+    '<textarea data-ctext rows="2" placeholder="Escreva um comentário ou pedido de ajuste"></textarea>' +
+    '<div class="field-actions"><span data-ccount>0 caracteres</span><button class="btn primary sm" data-action="comment">Enviar</button></div>' +
+    '</div></div>';
+}
+function icon(name) {
+  const a = 'var(--accent)', s = 'var(--line-strong)', f = 'var(--surface)';
+  if (name === 'cal') return '<svg viewBox="0 0 150 110"><rect x="20" y="10" width="110" height="90" rx="12" fill="' + f + '" stroke="' + a + '" stroke-width="5"/><path d="M20 22a12 12 0 0 1 12-12h86a12 12 0 0 1 12 12v12H20z" fill="' + a + '"/>' +
+    [0, 1, 2, 3].map(i => [0, 1].map(j => '<rect x="' + (32 + i * 23) + '" y="' + (46 + j * 22) + '" width="17" height="14" rx="3" fill="' + ((i === 2 && j === 0) ? a : s) + '"/>').join('')).join('') +
+    '<circle cx="118" cy="90" r="15" fill="' + f + '" stroke="' + a + '" stroke-width="5"/><path d="M111 90l5 5 9-10" fill="none" stroke="' + a + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if (name === 'pauta') return '<svg viewBox="0 0 150 110"><rect x="35" y="8" width="72" height="94" rx="10" fill="' + f + '" stroke="' + a + '" stroke-width="5"/><rect x="48" y="24" width="40" height="7" rx="3" fill="' + a + '"/>' +
+    [40, 52, 64].map(y => '<rect x="48" y="' + y + '" width="46" height="5" rx="2.5" fill="' + s + '"/>').join('') + '<rect x="48" y="78" width="22" height="9" rx="3" fill="' + s + '"/>' +
+    '<path d="M98 82l26-44 9 5-26 44-12 6z" fill="' + a + '"/></svg>';
+  return '<svg viewBox="0 0 150 110">' + [0, 1, 2].map(i => '<rect x="' + (20 + i * 39) + '" y="12" width="32" height="86" rx="7" fill="' + f + '" stroke="' + a + '" stroke-width="4.5"/>' +
+    '<rect x="' + (27 + i * 39) + '" y="' + (22 + i * 14) + '" width="18" height="16" rx="3" fill="' + (i === 2 ? a : s) + '"/><rect x="' + (27 + i * 39) + '" y="' + (44 + i * 6) + '" width="18" height="16" rx="3" fill="' + (i ? a : s) + '"/>').join('') + '</svg>';
+}
+
+/* ---------------- nav ---------------- */
+function renderNav() {
+  const mp = postsOfMonth();
+  const n = k => mp.filter(p => catOf(p) === k).length;
+  const ppPend = mp.filter(p => !pautaAvaliada(p)).length;
+  const link = (r, l, c) => '<a href="#/' + r + '" class="' + (ui.route === r ? 'on' : '') + '">' + esc(l) + (c ? '<span class="count">' + c + '</span>' : '') + '</a>';
+  $('#nav').innerHTML =
+    '<div class="nav-group"><div class="nav-label">Navegação</div>' + link('home', 'Home') + link('calendario', 'Calendário') +
+      link('pendencias', 'Quadro de aprovação', pend.cards.filter(c => !c.feito).length + cartoesAutomaticos().filter(c => c.responsavel !== 'concluido').length) + '</div>' +
+    '<div class="nav-group"><div class="nav-label">Planejamento</div>' + link('pauta', 'Pré-pauta / Copy', ppPend) +
+      (REC.length ? link('reciclagem', 'Reciclagem do perfil', REC.filter(r => stRec(r) === 'aguardando').length) : '') + '</div>' +
+    '<div class="nav-group"><div class="nav-label">Acompanhamento</div>' + CATS.map(c => link(c.route, c.l, n(c.k))).join('') + '</div>';
+  $('#monthLabel').textContent = MONTHS[ui.month.m] + ' ' + ui.month.y;
+}
+
+/* ---------------- views ---------------- */
+function hero(title, text) {
+  return '<section class="card hero"><p class="eyebrow">' + esc(C.cliente || 'INA') + ' · ' + esc(C.subtitulo || 'Portal Social Media') + '</p>' +
+    '<h1>' + esc(title) + '</h1><p class="lead">' + text + '</p></section>';
+}
+function demoBanner() {
+  return (DESIGN ? '<div class="demo-banner"><b>Link do designer.</b> Abra um post e cole os links do Drive no campo "Arte do post". Este link é só seu: a equipe não vê esse campo.</div>' : '') + (DEMO ?'<div class="demo-banner"><b>Modo demonstração.</b> O banco de dados ainda não foi conectado: status, comentários e textos editados ficam salvos só neste navegador.</div>' : '');
+}
+
+function viewHome() {
+  const mp = postsOfMonth();
+  const ppPend = mp.filter(p => !pautaAvaliada(p)).length;
+  const crPend = mp.filter(p => filesOf(p).length && stCriativo(p) === 'aguardando').length;
+  const card = (href, ic, t, d, go) => '<a class="card home-card" href="#/' + href + '"><div class="art">' + icon(ic) + '</div><div class="body"><h2>' + t + '</h2><p>' + d + '</p><span class="go">' + go + ' →</span></div></a>';
+  return demoBanner() +
+    '<section class="card hero"><p class="eyebrow">' + esc(C.cliente) + ' · ' + esc(C.subtitulo) + '</p><h1>Bem-vindo ao seu portal</h1>' +
+    '<p class="lead">Aqui você acompanha tudo o que vai para as redes sociais da INA, da Lympa PRO Profissional e da Lympa PRO Casa: vê o calendário do mês, valida as pautas e legendas antes da produção e aprova cada arte e vídeo até a publicação.</p>' +
+    '<div class="steps">' +
+    '<div class="step"><b><span>1.</span> Pré-pautas</b><p>Leia os temas, o briefing e a legenda do mês. Ajuste o texto e aprove ou peça mudança.</p></div>' +
+    '<div class="step"><b><span>2.</span> Produção</b><p>A equipe cria as artes e os vídeos a partir das pautas aprovadas.</p></div>' +
+    '<div class="step"><b><span>3.</span> Acompanhamento</b><p>Aprove cada criativo e acompanhe o status até a publicação.</p></div>' +
+    '</div></section>' +
+    '<div class="home-cards">' +
+    card('calendario', 'cal', 'Calendário', 'O mês inteiro em um só lugar, com a prévia de cada post por dia.', esc(MONTHS[ui.month.m] + ' ' + ui.month.y)) +
+    card('pauta', 'pauta', 'Pré-pautas e copy', 'Os temas do mês antes da produção: objetivo, briefing visual, copy e legenda.', ppPend + ' aguardando avaliação') +
+    card('criativos', 'board', 'Acompanhamento', 'As artes e os vídeos prontos, organizados por status.', crPend + ' aguardando aprovação') +
+    '</div>';
+}
+
+/* barra de progresso do mês: distribuição dos posts por status do criativo */
+function progressoMes(mp, count) {
+  const total = mp.length;
+  const itens = ETAPAS.map(s => ({ s, n: count(s.k) }));
+  const pct = n => total ? Math.round(n / total * 100) : 0;
+  const feitos = count('concluido');
+  return '<div class="prog">' +
+    '<div class="prog-head"><span>Progresso do mês</span><b>' + pct(feitos) + '% concluído</b></div>' +
+    '<div class="prog-bar" role="img" aria-label="' + esc(itens.map(x => x.s.l + ' ' + pct(x.n) + '%').join(', ')) + '">' +
+    (total ? itens.filter(x => x.n).map(x => '<i style="width:' + (x.n / total * 100) + '%;background:' + x.s.c + '" title="' + esc(x.s.l + ': ' + x.n + ' (' + pct(x.n) + '%)') + '"></i>').join('') : '') + '</div>' +
+    '<div class="prog-legend">' + itens.map(x => '<span>' + dotEtapa(x.s.k) + esc(x.s.l) + ' <b>' + pct(x.n) + '%</b> <em>(' + x.n + ')</em></span>').join('') + '</div>' +
+    '</div>';
+}
+function viewCalendar() {
+  const mp = postsOfMonth();
+  const y = ui.month.y, m = ui.month.m;
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m + 1, 0).getDate();
+  const today = new Date();
+  const isThisMonth = today.getFullYear() === y && today.getMonth() === m;
+  const count = k => mp.filter(p => etapaDe(p).k === k).length;
+  let cells = WD.map(d => '<div class="wd">' + d + '</div>').join('');
+  for (let i = 0; i < first; i++) cells += '<div class="day empty"></div>';
+  for (let d = 1; d <= days; d++) {
+    const ds = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const dp = mp.filter(p => p.data === ds);
+    let cls = 'day' + (dp.length ? ' has' : '') + (isThisMonth && today.getDate() === d ? ' today' : '');
+    if (!dp.length) { cells += '<div class="' + cls + '"><span class="num">' + d + '</span></div>'; continue; }
+    const p = dp[0];
+    const f = filesOf(p)[0];
+    if (f) cls += ' img';
+    const st = etapaDe(p).k;
+    cells += '<button class="' + cls + '" data-action="day" data-date="' + ds + '" aria-label="' + d + ': ' + esc(getField(p, 'tema')) + '">' +
+      (f ? '<span class="bg" style="background-image:url(\'' + thumbOf(f) + '\')"></span>' : '<span class="ph">' + esc(getField(p, 'tema')) + '</span>') +
+      '<span class="fmt tag">' + esc(p.formato || 'Post') + '</span><span class="num">' + d + '</span>' +
+      '<span class="foot">' + dp.map(x => dotEtapa(etapaDe(x).k)).join('') + (dp.length > 1 ? '<span class="more">+' + (dp.length - 1) + '</span>' : '') + '</span>' +
+      '</button>';
+  }
+  return demoBanner() + hero('Calendário', 'Toque em um dia para ver o post. As cores e os números seguem as mesmas etapas do Quadro de aprovação: Conteúdo, Designer, Aprovação Marketing, Aprovação Ivaldo, Agendar e Concluído.') +
+    '<section class="card cal"><div class="cal-head"><h2>' + MONTHS[m] + ' ' + y + '</h2><div class="stats">' +
+    '<div class="stat"><b>' + mp.length + '</b><span>Previstos</span></div>' +
+    ETAPAS.map(e => '<div class="stat"><b style="color:' + e.c + '">' + count(e.k) + '</b><span>' + esc(e.l) + '</span></div>').join('') +
+    '</div></div>' +
+    progressoMes(mp, count) +
+    '<div class="grid7">' + cells + '</div>' +
+    (mp.length ? '' : '<div class="empty-state">Nenhum post previsto para este mês.</div>') +
+    '</section>' + roteirosSection(mp);
+}
+function roteirosSection(mp) {
+  const its = mp.filter(temRoteiro);
+  if (!its.length) return '';
+  return '<section class="card section"><div class="section-head"><h2>Roteiros e captação · Reels e Stories</h2><div class="downloads">' +
+    (C.linkRoteiros ? '<a class="btn" href="' + esc(C.linkRoteiros) + '" target="_blank" rel="noopener">📄 Abrir no Google Docs</a>' : '') +
+    '<button class="btn" data-action="print-roteiros">⇩ Baixar todos em PDF</button></div></div>' +
+    '<div class="rot-list">' + its.map(p => '<div class="rot-item"><div class="d">' + ddmm(p.data) + '<small>' + WD[parseDate(p.data).wd] + '</small></div>' +
+      '<button class="t" data-action="open" data-id="' + esc(p.id) + '">' + esc(getField(p, 'tema')) + '<span>' + esc(p.formato) + (getField(p, 'captacao') ? ' · com direcionamento de captação' : '') + '</span></button>' +
+      '<button class="btn sm" data-action="print-roteiro" data-id="' + esc(p.id) + '">⇩ PDF</button></div>').join('') + '</div></section>';
+}
+
+function viewPauta() {
+  const mp = postsOfMonth();
+  const inCat = mp.filter(p => catOf(p) === ui.cat);
+  const avaliadas = inCat.filter(pautaAvaliada).length;
+  const filters = [{ k: 'todas', l: 'Todas' }].concat(PAUTA_STATUS.map(s => ({ k: s.k, l: s.l })));
+  const fc = k => k === 'todas' ? inCat.length : inCat.filter(p => stPauta(p) === k).length;
+  const list = inCat.filter(p => ui.ppFilter === 'todas' || stPauta(p) === ui.ppFilter);
+  const pct = inCat.length ? Math.round(avaliadas / inCat.length * 100) : 0;
+  return demoBanner() + hero('Pré-pauta e copy', 'Os temas do mês antes da produção. Abra cada pauta para ler o objetivo, o briefing visual, a copy e a legenda. Ajuste o texto se precisar e marque o status. Depois de aprovada, a pauta vira criativo e aparece no acompanhamento.') +
+    '<section class="card section"><div class="section-head"><h2>Pautas do mês</h2><div class="downloads">' +
+    (C.linkPrePauta ? '<a class="btn" href="' + esc(C.linkPrePauta) + '" target="_blank" rel="noopener">📄 Abrir pré-pauta (Google Docs)</a>' : '') +
+    '<button class="btn" data-action="print-pauta">🖨 Baixar pré-pauta em PDF</button></div></div>' +
+    '<div class="tabs">' + CATS.map(c => '<button class="tab' + (ui.cat === c.k ? ' on' : '') + '" data-action="cat" data-cat="' + c.k + '">' + c.l + '<small>' + mp.filter(p => catOf(p) === c.k).length + '</small></button>').join('') + '</div>' +
+    '<div class="progress"><span><b>' + avaliadas + ' de ' + inCat.length + '</b> pautas avaliadas</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+    '<div class="filters">' + filters.filter(f => f.k === 'todas' || fc(f.k)).map(f => '<button class="filter' + (ui.ppFilter === f.k ? ' on' : '') + '" data-action="ppfilter" data-f="' + f.k + '">' + (f.k !== 'todas' ? dot(f.k) : '') + esc(f.l) + ' <small>' + fc(f.k) + '</small></button>').join('') + '</div>' +
+    '<div class="pautas">' + (list.length ? list.map(pautaItem).join('') : '<div class="empty-state">Nenhuma pauta aqui.</div>') + '</div>' +
+    '</section>' + lixeiraHTML();
+}
+function lixeiraHTML() {
+  const ex = postsExcluidos(); if (!ex.length) return '';
+  return '<section class="card section"><div class="section-head"><h2>Posts excluídos <small style="color:var(--faint);font-weight:600">' + ex.length + '</small></h2></div>' +
+    '<div class="lixeira">' + ex.map(p => { const i = excluidoInfo(p); return '<div class="lix-item"><div><b>' + esc(getField(p, 'tema')) + '</b><span>' + ddmm(p.data) + ' · ' + esc(p.formato || '') + ' · excluído' + (i.nome ? ' por ' + esc(i.nome) : '') + '</span></div><button class="btn sm" data-action="post-restaurar" data-id="' + esc(p.id) + '">↺ Restaurar</button></div>'; }).join('') + '</div></section>';
+}
+/* ---------------- quadro de pendências ----------------
+   Colunas por responsável + "Feito". Dois tipos de cartão:
+   - manuais: criados pela equipe, guardados na tabela "pendencias" do Supabase (arrastáveis);
+   - automáticos: montados pelo portal a partir dos posts (somem quando o post anda). */
+const RESP = [
+  { k: 'social', l: 'Conteúdo', nota: 'Pautas que ainda precisam de aprovação interna, reciclagem e Reels sem captação.' },
+  { k: 'design', l: 'Designer', nota: 'Fila de produção, em ordem de data.' },
+  { k: 'marketing', l: 'Aprovação Marketing', nota: 'Quando o designer sobe o criativo, o post entra aqui e a equipe é avisada no Chat. A Beatriz comenta "aprovado" para mandar ao Ivaldo.' },
+  { k: 'naves', l: 'Aprovação Ivaldo', nota: 'Liberados pela Beatriz. Ivaldo aprova.' }
+];
+const PRIOR = [{ k: 'alta', l: 'Alta' }, { k: 'media', l: 'Média' }, { k: 'baixa', l: 'Baixa' }];
+const pend = { cards: [], ok: null, carregado: false };
+const LS_PEND = 'ina-pendencias-' + SLUG;
+const hojeISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const somaDias = (iso, n) => { const p = parseDate(iso); const d = new Date(p.y, p.m, p.d + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const difDias = (a, b) => Math.round((new Date(a + 'T12:00:00') - new Date(b + 'T12:00:00')) / 86400000);
+
+async function carregarPendencias() {
+  if (DEMO) { try { pend.cards = JSON.parse(lsGet(LS_PEND, '[]')); } catch (e) { pend.cards = []; } pend.ok = true; pend.carregado = true; return; }
+  try {
+    const r = await fetch(C.supabaseUrl + '/rest/v1/pendencias?client_slug=eq.' + encodeURIComponent(SLUG) + '&select=*&order=criado_em.asc', { headers: HEADERS });
+    if (!r.ok) throw new Error(r.status);
+    pend.cards = await r.json(); pend.ok = true;
+  } catch (e) { pend.ok = false; }
+  pend.carregado = true;
+}
+function salvarLocalPend() { lsSet(LS_PEND, JSON.stringify(pend.cards)); }
+async function criarPendencia(dados) {
+  const nome = APROVADOR_NOME || lsGet('ina-nome', '');
+  const novo = Object.assign({ client_slug: SLUG, feito: false, criado_por: nome || null }, dados);
+  if (DEMO) { novo.id = 'l' + Date.now(); novo.criado_em = new Date().toISOString(); pend.cards.push(novo); salvarLocalPend(); return novo; }
+  const r = await fetch(C.supabaseUrl + '/rest/v1/pendencias', { method: 'POST', headers: Object.assign({}, HEADERS, { Prefer: 'return=representation' }), body: JSON.stringify(novo) });
+  if (!r.ok) throw new Error(r.status);
+  const row = (await r.json())[0]; pend.cards.push(row); return row;
+}
+async function atualizarPendencia(id, campos) {
+  const c = pend.cards.find(x => String(x.id) === String(id)); if (!c) return;
+  const antes = Object.assign({}, c);
+  Object.assign(c, campos, { atualizado_em: new Date().toISOString() });
+  if (DEMO) return salvarLocalPend();
+  try {
+    const r = await fetch(C.supabaseUrl + '/rest/v1/pendencias?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: Object.assign({}, HEADERS, { Prefer: 'return=minimal' }), body: JSON.stringify(Object.assign({}, campos, { atualizado_em: c.atualizado_em })) });
+    if (!r.ok) throw new Error(r.status);
+  } catch (e) { Object.assign(c, antes); toast('Não foi possível salvar o cartão. Tente de novo.'); throw e; }
+}
+async function apagarPendencia(id) {
+  if (!DEMO) {
+    const r = await fetch(C.supabaseUrl + '/rest/v1/pendencias?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: HEADERS });
+    if (!r.ok) { toast('Não foi possível apagar o cartão.'); return false; }
+  }
+  pend.cards = pend.cards.filter(x => String(x.id) !== String(id)); if (DEMO) salvarLocalPend(); return true;
+}
+
+/* cartões automáticos a partir dos posts */
+const MARCAS = /\[(X[^\]]*|confirmar[^\]]*|Nome|ano|destino|a definir|outros)\]/gi;
+function prioridadeAuto(data) { const d = difDias(data, hojeISO()); return d <= 2 ? 'alta' : d <= 7 ? 'media' : 'baixa'; }
+/* Esteira de cada post:
+   Conteúdo (pauta interna, reciclagem, Reels sem captação) → Designer (produzir) →
+   Aprovação Marketing (criativo subido) → Aprovação Ivaldo (liberado pela Beatriz) → Agendar → Concluído */
+function marcasDe(p) { const txt = ['copy', 'legenda', 'roteiro', 'direcionamento'].map(f => getField(p, f)).join(' '); return [...new Set(txt.match(MARCAS) || [])]; }
+/* Etapa de cada post na esteira: a mesma regra serve o quadro e o calendário. */
+const ETAPAS = [
+  { k: 'social', l: 'Conteúdo', c: 'var(--st-aguardando)' },
+  { k: 'design', l: 'Designer', c: 'var(--st-ajustes)' },
+  { k: 'marketing', l: 'Aprovação Marketing', c: 'var(--st-agendado)' },
+  { k: 'naves', l: 'Aprovação Ivaldo', c: 'var(--accent)' },
+  { k: 'agendar', l: 'Agendar', c: 'var(--st-aprovado)' },
+  { k: 'concluido', l: 'Concluído', c: 'var(--st-concluido)' }
+];
+const ET = Object.fromEntries(ETAPAS.map(e => [e.k, e]));
+const dotEtapa = k => '<i class="dot" style="background:' + (ET[k] || ET.social).c + '"></i>';
+/* Reels: a captação chegou → o post pode ir para o designer (campo captacao_pronta) */
+const captacaoPronta = p => !!((state.fields[p.id] || {}).captacao_pronta);
+function etapaDe(p) {
+  const sp = stPauta(p), sc = stCriativo(p), n = filesOf(p).length, vid = catOf(p) === 'videos';
+  const libP = liberadoInfo('pp-' + p.id), libC = liberadoInfo(p.id);
+  if (sc === 'concluido' || sc === 'agendado') return { k: 'concluido', key: p.id, titulo: sc === 'agendado' ? 'Post agendado' : 'Post publicado', extra: quemAprovou(p.id), stPost: sc };
+  // pauta devolvida (status "Em ajustes" ou "Não aprovado"): volta para Conteúdo mesmo que já tenha arte
+  if (n && sc !== 'aprovado' && (sp === 'ajustes' || sp === 'reprovado')) return { k: 'social', key: 'pp-' + p.id, titulo: 'Ajustar pauta e copy', extra: 'Devolvida para Conteúdo' };
+  if (n) {
+    if (sc === 'aprovado') return { k: 'agendar', key: p.id, titulo: 'Agendar o post', extra: quemAprovou(p.id), stPost: 'aprovado' };
+    if (sc === 'ajustes' || sc === 'reprovado') return { k: 'design', key: p.id, titulo: 'Ajustar o criativo', extra: sc === 'reprovado' ? 'Não aprovado' : 'Ajuste pedido' };
+    if (libC) return { k: 'naves', key: p.id, titulo: 'Aprovar o criativo', extra: 'Liberado por ' + libC.nome };
+    return { k: 'marketing', key: p.id, titulo: 'Aprovar o criativo', extra: 'Beatriz' };
+  }
+  if (vid && !captacaoPronta(p)) return { k: 'social', key: 'pp-' + p.id, titulo: 'Aguardando captação', extra: 'Reels: entra na fila do designer quando a captação estiver pronta' };
+  if (sp === 'ajustes' || sp === 'reprovado') return { k: 'social', key: 'pp-' + p.id, titulo: 'Ajustar pauta e copy', extra: '' };
+  if (sp !== 'aprovado' && sp !== 'pauta_ok' && !libP) return { k: 'social', key: 'pp-' + p.id, titulo: p.rec ? 'Aprovar pauta de reciclagem' : 'Aprovar pauta interna', extra: 'David, Andrés ou Beatriz' };
+  return { k: 'design', key: p.id, titulo: 'Produzir o criativo', extra: libP ? 'Pauta aprovada por ' + libP.nome : '' };
+}
+function cartoesAutomaticos() {
+  const hoje = hojeISO(), ini = somaDias(hoje, -14), fim = somaDias(hoje, 90);
+  const out = [];
+  POSTS.forEach(p => {
+    if (!p.data || p.data < ini || p.data > fim) return;
+    const e = etapaDe(p); const fs = filesOf(p);
+    out.push({ auto: true, id: 'auto:' + e.key + ':' + e.titulo, post_key: e.key, responsavel: e.k, titulo: e.titulo,
+      prazo: p.data, prioridade: prioridadeAuto(p.data), descricao: e.extra || '', tema: getField(p, 'tema'), data: p.data,
+      formato: p.formato, tags: tagsOf(p), capa: fs[0] || null, nArq: fs.length, story: catOf(p) === 'stories', faltam: marcasDe(p), rec: p.cod || '',
+      redes: (p.redes || []).join(' · '), feito: e.k === 'concluido', stPost: e.stPost });
+  });
+  return out;
+}
+
+/* quem aprovou: último comentário do Ivaldo com a palavra "aprovado" */
+function quemAprovou(key) {
+  const c = (state.comments[key] || []).slice().reverse().find(x => /^ivaldo$/i.test((x.autor || '').trim()) && ehAprovacao(x.texto || ''));
+  return c ? 'Aprovado por ' + c.autor.trim() : 'Aprovado';
+}
+function prazoChip(c) {
+  if (!c.prazo) return '';
+  const d = difDias(c.prazo, hojeISO());
+  const txt = c.auto
+    ? (c.feito ? 'Publica ' + ddmm(c.prazo) : d < 0 ? 'Atrasado · ' + ddmm(c.prazo) : d === 0 ? 'Publica hoje' : d === 1 ? 'Publica amanhã' : 'Publica ' + ddmm(c.prazo))
+    : (c.feito ? ddmm(c.prazo) : d < 0 ? 'Atrasado · ' + ddmm(c.prazo) : d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : ddmm(c.prazo));
+  return '<span class="k-prazo' + (!c.feito && d < 0 ? ' late' : !c.feito && d <= 1 ? ' soon' : '') + '">' + esc(txt) + '</span>';
+}
+function rotuloPost(key) {
+  if (!key) return '';
+  const p = postOfKey(key); if (!p) return '';
+  return (p.data ? ddmm(p.data) + ' · ' : (p.cod ? p.cod + ' · ' : '')) + getField(p, 'tema');
+}
+function cartaoHTML(c) {
+  const pr = PRIOR.find(x => x.k === c.prioridade) || PRIOR[1];
+  const post = c.post_key ? '<button class="k-post" data-action="k-abrir-post" data-key="' + esc(c.post_key) + '">↗ ' + esc(rotuloPost(c.post_key) || 'Post') + '</button>' : '';
+  const capa = c.capa ? '<div class="k-cover' + (c.story ? ' story' : '') + '" style="background-image:url(\'' + thumbOf(c.capa) + '\')">' +
+    (c.capa.tipo === 'video' ? '<span class="k-play">▶</span>' : '') + (c.nArq > 1 ? '<span class="k-n">' + c.nArq + (c.story ? ' telas' : ' imagens') + '</span>' : '') + '</div>' : '';
+  const labels = '<div class="k-labels"><span class="k-lab pr-' + pr.k + '">' + esc(pr.l) + '</span>' +
+    (c.rec ? '<span class="k-lab rec">Reciclagem ' + esc(c.rec) + '</span>' : '') +
+    (c.tags || []).map(t => '<span class="k-lab etq" style="background:' + esc(t.c) + '">' + esc(t.n) + '</span>').join('') +
+    (c.auto ? '' : '<span class="k-lab manual">Manual</span>') + '</div>';
+  let info = '';
+  if (c.auto && c.stPost) info = '<div class="k-aprov">' + dot(c.stPost) + esc(c.stPost === 'aprovado' ? c.descricao : (c.stPost === 'agendado' ? 'Agendado · ' : 'Publicado · ') + c.descricao.charAt(0).toLowerCase() + c.descricao.slice(1)) + '</div>';
+  else if (c.descricao) info = '<div class="k-desc">' + esc(c.auto ? c.descricao : (c.descricao.length > 120 ? c.descricao.slice(0, 120) + '…' : c.descricao)) + '</div>';
+  const faltam = c.auto && c.faltam && c.faltam.length ? '<div class="k-faltam">Faltam dados: ' + esc(c.faltam.join(', ')) + '</div>' : '';
+  const acao = c.auto && c.stPost === 'aprovado' ? '<button class="k-check" data-action="k-status" data-key="' + esc(c.post_key) + '" data-val="agendado">✓ Agendado</button>'
+    : c.auto && c.stPost === 'agendado' ? '<button class="k-check" data-action="k-status" data-key="' + esc(c.post_key) + '" data-val="concluido">✓ Publicado</button>'
+    : !c.auto ? '<button class="k-check" data-action="k-feito" data-kid="' + esc(c.id) + '" aria-label="' + (c.feito ? 'Reabrir' : 'Marcar como feito') + '">' + (c.feito ? '↺ Reabrir' : '✓ Feito') + '</button>' : '';
+  const lixo = c.auto ? '<button class="k-del" data-action="post-excluir" data-id="' + esc(String(c.post_key).replace(/^pp-/, '')) + '" title="Excluir post" aria-label="Excluir post">🗑</button>' : '';
+  const rodape = '<div class="k-foot">' + prazoChip(c) + (c.auto ? '' : (c.criado_por ? '<span class="k-who">' + esc(c.criado_por) + '</span>' : '')) + acao + lixo + '</div>';
+  const mover = c.auto ? '<label class="k-move">Mover para <select data-pmove="' + esc(c.post_key) + '" aria-label="Mover o post para outra coluna"><option value="">…</option>' +
+    DESTINOS.filter(d => d.k !== c.responsavel).map(d => '<option value="' + d.k + '">' + esc(d.l) + '</option>').join('') + '</select></label>' : '';
+  return '<div class="k-card' + (c.auto ? ' auto' : '') + (c.feito ? ' done' : '') + '"' + (c.auto ? ' draggable="true" data-pkey="' + esc(c.post_key) + '" data-pcol="' + esc(c.responsavel) + '"' : ' draggable="true" data-kid="' + esc(c.id) + '" data-action="k-editar" tabindex="0" role="button"') + '>' +
+    capa + '<div class="k-body">' + labels +
+    '<div class="k-title">' + esc(c.auto && c.tema ? c.tema : c.titulo) + '</div>' +
+    (c.auto ? '<div class="k-step">' + esc(c.titulo) + '</div>' : '') +
+    info + faltam + (c.auto ? '' : post) + rodape +
+    (c.auto ? '<div class="k-foot2"><button class="k-open" data-action="k-abrir-post" data-key="' + esc(c.post_key) + '">Abrir post ↗</button>' + mover + '</div>' : '') +
+    '</div></div>';
+}
+function ordenar(a, b) {
+  const pa = a.prazo || '9999', pb = b.prazo || '9999';
+  if (pa !== pb) return pa.localeCompare(pb);
+  const o = { alta: 0, media: 1, baixa: 2 };
+  return (o[a.prioridade] ?? 1) - (o[b.prioridade] ?? 1);
+}
+function viewPendencias() {
+  if (!pend.carregado) { carregarPendencias().then(() => { if (ui.route === 'pendencias') rerenderKeepOpen(); }); }
+  const f = ui.kFiltro || 'todas'; const mostrarAuto = ui.kAuto !== false;
+  const hoje = hojeISO();
+  const manuais = pend.cards.slice();
+  const todosAutos = mostrarAuto ? cartoesAutomaticos() : [];
+  const autos = todosAutos.filter(c => c.responsavel !== 'concluido');
+  const autosFeitos = todosAutos.filter(c => c.responsavel === 'concluido');
+  const passa = c => f === 'todas' || (f === 'atrasadas' && c.prazo && c.prazo < hoje && !c.feito) || c.prioridade === f;
+  const abertos = manuais.filter(c => !c.feito).concat(autos).filter(passa);
+  const feitos = manuais.filter(c => c.feito && (!c.feito_em || difDias(hoje, c.feito_em.slice(0, 10)) <= 14)).filter(passa);
+  const atrasadas = manuais.filter(c => !c.feito).concat(autos).filter(c => c.prazo && c.prazo < hoje).length;
+  const col = (k, l, lista, nota, extra, semDrop) => '<div class="k-col" data-col="' + k + '"><div class="k-col-head"><b>' + esc(l) + '</b><span>' + lista.length + '</span></div>' +
+    (nota ? '<div class="k-col-nota">' + esc(nota) + '</div>' : '') +
+    '<div class="k-list"' + (semDrop ? '' : ' data-drop="' + k + '"') + '>' + (lista.length ? lista.sort(ordenar).map(cartaoHTML).join('') : '<div class="empty-col">Nada aqui</div>') + '</div>' + (extra || '') + '</div>';
+  const filtros = [['todas', 'Todas'], ['atrasadas', 'Atrasadas'], ['alta', 'Alta'], ['media', 'Média'], ['baixa', 'Baixa']];
+  return demoBanner() + hero('Quadro de aprovação', 'A esteira de cada post, da pauta à publicação. Os cartões dos posts andam sozinhos: <b>Conteúdo</b> → <b>Designer</b> → <b>Aprovação Marketing</b> (quando o designer sobe o criativo) → <b>Aprovação Ivaldo</b> → <b>Agendar</b> → <b>Concluído</b>. Para mudar um post de etapa, arraste o cartão ou use <b>Mover para</b>: o status do post muda junto. Cartões manuais vocês criam, arrastam e marcam como feitos.') +
+    (pend.ok === false ? '<div class="demo-banner"><b>O quadro ainda não foi ligado ao banco.</b> Os cartões automáticos aparecem, mas para criar cartões é preciso rodar o SQL das pendências no Supabase.</div>' : '') +
+    '<section class="card section"><div class="section-head"><div class="k-sum"><span><b>' + (manuais.filter(c => !c.feito).length + autos.length) + '</b> abertas</span><span class="' + (atrasadas ? 'late' : '') + '"><b>' + atrasadas + '</b> atrasadas</span></div>' +
+    '<div class="downloads"><button class="btn primary" data-action="k-novo" data-resp="social"' + (pend.ok === false ? ' disabled' : '') + '>+ Novo cartão</button></div></div>' +
+    '<div class="filters">' + filtros.map(x => '<button class="filter' + (f === x[0] ? ' on' : '') + '" data-action="kfiltro" data-f="' + x[0] + '">' + x[1] + '</button>').join('') +
+    '<button class="filter' + (mostrarAuto ? ' on' : '') + '" data-action="kauto">' + (mostrarAuto ? '✓ ' : '') + 'Mostrar automáticos</button></div>' +
+    '<div class="k-board">' + RESP.map(r => col(r.k, r.l, abertos.filter(c => c.responsavel === r.k), r.nota,
+      pend.ok === false ? '' : '<button class="k-add" data-action="k-novo" data-resp="' + r.k + '">+ Adicionar cartão</button>')).join('') +
+    col('agendar', 'Agendar', abertos.filter(c => c.responsavel === 'agendar'), 'Aprovados pelo Ivaldo entram aqui sozinhos.', '') +
+    col('feito', 'Concluído', feitos.concat(autosFeitos), 'Posts agendados e publicados (últimos 14 dias) e cartões feitos.') + '</div></section>';
+}
+function formPendencia(c) {
+  const novo = !c.id;
+  const opt = (lista, v) => lista.map(x => '<option value="' + x.k + '"' + (x.k === v ? ' selected' : '') + '>' + esc(x.l) + '</option>').join('');
+  const posts = POSTS.slice().sort((a, b) => a.data.localeCompare(b.data));
+  const optPosts = '<option value="">Nenhum</option>' +
+    posts.map(p => '<option value="' + esc(p.id) + '"' + (c.post_key === p.id || c.post_key === 'pp-' + p.id ? ' selected' : '') + '>' + esc(ddmm(p.data) + ' · ' + p.formato + ' · ' + getField(p, 'tema')) + '</option>').join('') +
+    (REC.length ? '<optgroup label="Reciclagem">' + REC.map(r => '<option value="' + esc(r.id) + '"' + (c.post_key === r.id ? ' selected' : '') + '>' + esc(r.cod + ' · ' + getField(r, 'gancho')) + '</option>').join('') + '</optgroup>' : '');
+  return '<div class="detail k-form" data-kform="' + esc(c.id || '') + '">' +
+    '<div class="detail-head"><div><div class="d">' + (novo ? 'Novo cartão' : (c.feito ? 'Feito' : 'Pendência')) + '</div><h2>' + (novo ? 'O que precisa ser feito?' : esc(c.titulo)) + '</h2></div><button class="close" data-action="close" aria-label="Fechar">✕</button></div>' +
+    '<label class="k-lbl" for="kf-titulo">Título</label><input id="kf-titulo" class="k-in" maxlength="140" value="' + esc(c.titulo || '') + '" placeholder="Ex.: Enviar fotos do hangar">' +
+    '<label class="k-lbl" for="kf-desc">Descrição</label><textarea id="kf-desc" rows="4" placeholder="Detalhes, links, combinados">' + esc(c.descricao || '') + '</textarea>' +
+    '<div class="k-grid"><div><label class="k-lbl" for="kf-resp">Responsável</label><select id="kf-resp" class="k-in">' + opt(RESP, c.responsavel || 'social') + '</select></div>' +
+    '<div><label class="k-lbl" for="kf-prazo">Prazo</label><input id="kf-prazo" type="date" class="k-in" value="' + esc(c.prazo || '') + '"></div>' +
+    '<div><label class="k-lbl" for="kf-prio">Prioridade</label><select id="kf-prio" class="k-in">' + opt(PRIOR, c.prioridade || 'media') + '</select></div></div>' +
+    '<label class="k-lbl" for="kf-post">Post ligado</label><select id="kf-post" class="k-in">' + optPosts + '</select>' +
+    (c.criado_por || c.criado_em ? '<div class="k-meta">Criado' + (c.criado_por ? ' por ' + esc(c.criado_por) : '') + (c.criado_em ? ' em ' + new Date(c.criado_em).toLocaleDateString('pt-BR') : '') + '</div>' : '') +
+    '<div class="k-actions"><button class="btn primary" data-action="k-salvar">' + (novo ? 'Criar cartão' : 'Salvar') + '</button>' +
+    (novo ? '' : '<button class="btn" data-action="k-feito" data-kid="' + esc(c.id) + '">' + (c.feito ? '↺ Reabrir' : '✓ Marcar como feito') + '</button><button class="link-btn danger" data-action="k-apagar" data-kid="' + esc(c.id) + '">Apagar cartão</button>') +
+    '</div></div>';
+}
+function abrirFormPendencia(c) {
+  const sheet = $('#sheet'); sheet.className = 'sheet single'; sheet.innerHTML = formPendencia(c);
+  ui.modalPost = null; ui.kEditando = c.id || 'novo';
+  $('#modal').classList.add('open'); $('#modal').setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+  setTimeout(() => { const t = $('#kf-titulo'); if (t) t.focus(); }, 30);
+}
+function abrirPostPorChave(key) {
+  const p = postOfKey(key); if (!p) return;
+  if (!p.data) { ui.open[p.id] = true; location.hash = '#/reciclagem'; return; }
+  const d = parseDate(p.data); ui.month = { y: d.y, m: d.m };
+  if (key.startsWith('pp-')) { ui.cat = catOf(p); ui.open[p.id] = true; ui.ppFilter = 'todas'; location.hash = '#/pauta'; }
+  else openModal(p.id);
+}
+/* ---------- mover os cartões automáticos (posts) entre as colunas ----------
+   Mover um post muda o status dele, do mesmo jeito que os botões de status fariam:
+   Conteúdo = pauta "Em ajustes" · Designer = pauta aprovada (e criativo "Em ajustes", se já tiver arte)
+   Aprovação Marketing = criativo "Aguardando" · Aprovação Ivaldo = liberado pela Beatriz
+   Agendar = aprovado (só o Ivaldo) · Concluído = agendado. */
+const DESTINOS = [{ k: 'social', l: 'Conteúdo' }, { k: 'design', l: 'Designer' }, { k: 'marketing', l: 'Aprovação Marketing' },
+  { k: 'naves', l: 'Aprovação Ivaldo' }, { k: 'agendar', l: 'Agendar' }, { k: 'feito', l: 'Concluído' }];
+async function moverPost(key, destino) {
+  const p = postOfKey(key); if (!p) return;
+  const atual = etapaDe(p).k === 'concluido' ? 'feito' : etapaDe(p).k;
+  if (destino === atual) return;
+  const nome = (DESTINOS.find(d => d.k === destino) || {}).l || destino;
+  const temArte = filesOf(p).length > 0, sc = stCriativo(p), sp = stPauta(p), pk = 'pp-' + p.id;
+  if (DEMO) { toast('No modo demonstração os posts não mudam de coluna.'); return; }
+  if (catOf(p) === 'videos' && !temArte && destino !== 'social' && destino !== 'design') { toast('Reels sem vídeo vão primeiro para o designer, quando a captação chegar.', 4500); return; }
+  if ((destino === 'marketing' || destino === 'naves') && !temArte) { toast('Este post ainda não tem criativo. O designer precisa subir a arte antes.', 4500); return; }
+  if (destino === 'naves' && !podeLiberar()) { toast('Só a Beatriz libera o post para o Ivaldo, pelo link de revisão dela.', 4500); return; }
+  if (destino === 'agendar' && !APROVADOR_NOME) { toast('Só o Ivaldo aprova. O post vai para Agendar quando ele aprovar.', 4500); return; }
+  if (destino === 'feito' && sc !== 'aprovado' && sc !== 'agendado') { toast('Só posts aprovados pelo Ivaldo podem ir para Concluído.', 4500); return; }
+  const efeito = {
+    social: 'A pauta volta para "Em ajustes" e o post sai da fila do designer e das aprovações.',
+    design: temArte ? 'O criativo vai para "Em ajustes" e volta para o designer.' : (catOf(p) === 'videos' ? 'A captação fica marcada como pronta e o Reels entra na fila do designer para a edição.' : 'A pauta fica aprovada e o post entra na fila do designer.'),
+    marketing: 'O criativo volta para "Aguardando" e espera a revisão da Beatriz.',
+    naves: 'O criativo é liberado para a aprovação do Ivaldo, que é avisado no Google Chat.',
+    agendar: 'O post fica "Aprovado" e a equipe é avisada no Chat.',
+    feito: 'O post fica marcado como agendado.'
+  }[destino];
+  if (!window.confirm('Mover "' + getField(p, 'tema') + '" para ' + nome + '?\n\n' + efeito)) return;
+  const pautaOk = async () => { if (sp !== 'aprovado' && sp !== 'pauta_ok') await saveStatus(pk, 'pauta_ok'); };
+  const limpaLib = async () => { if (liberadoInfo(p.id)) await saveField(p.id, 'liberado_naves', ''); };
+  try {
+    if (destino === 'social') {
+      await saveStatus(pk, 'ajustes'); if (liberadoInfo(pk)) await saveField(pk, 'liberado_naves', '');
+      if (catOf(p) === 'videos' && !temArte && captacaoPronta(p)) await saveField(p.id, 'captacao_pronta', '');
+      if (sc === 'aprovado') await saveStatus(p.id, 'aguardando');
+      await limpaLib();
+    } else if (destino === 'design') {
+      await pautaOk();
+      if (catOf(p) === 'videos' && !temArte) await saveField(p.id, 'captacao_pronta', new Date().toISOString());
+      if (temArte) { await saveStatus(p.id, 'ajustes'); await limpaLib(); }
+    } else if (destino === 'marketing') {
+      await pautaOk(); if (sc !== 'aguardando') await saveStatus(p.id, 'aguardando'); await limpaLib();
+    } else if (destino === 'naves') {
+      await pautaOk(); if (sc !== 'aguardando') await saveStatus(p.id, 'aguardando');
+      const r = await rpc('liberar_para_naves', { p_slug: SLUG, p_post_key: p.id, p_codigo: REVISOR_CODE,
+        p_titulo: getField(p, 'tema'), p_detalhe: detalheDe(p), p_comentario: 'Aprovado · movido no quadro de aprovação por ' + REVISOR_NOME });
+      if (!(typeof r === 'string' && r.startsWith('ok'))) throw new Error(r);
+      (state.fields[p.id] = state.fields[p.id] || {}).liberado_naves = REVISOR_NOME + '|' + new Date().toISOString();
+    } else if (destino === 'agendar') {
+      const r = await rpc('aprovar_status', { p_slug: SLUG, p_post_key: p.id, p_codigo: APROVADOR_CODE, p_titulo: getField(p, 'tema'), p_detalhe: detalheDe(p) });
+      if (!(typeof r === 'string' && r.startsWith('ok'))) throw new Error(r);
+      state.status[p.id] = 'aprovado';
+    } else if (destino === 'feito') {
+      await saveStatus(p.id, 'agendado');
+    }
+    toast('Post movido para ' + nome);
+  } catch (e) { toast('Não foi possível mover o post. Tente de novo.'); }
+  rerenderKeepOpen(); renderNav();
+}
+async function moverCartao(id, destino) {
+  const c = pend.cards.find(x => String(x.id) === String(id)); if (!c) return;
+  const campos = destino === 'feito' ? { feito: true, feito_em: new Date().toISOString() } : { responsavel: destino, feito: false, feito_em: null };
+  if (destino !== 'feito' && !RESP.some(r => r.k === destino)) return;
+  if (destino !== 'feito' && c.responsavel === destino && !c.feito) return;
+  try { await atualizarPendencia(id, campos); toast(destino === 'feito' ? 'Cartão concluído' : 'Cartão movido para ' + RESP.find(r => r.k === destino).l); } catch (e) {}
+  rerenderKeepOpen(); renderNav();
+}
+/* arrastar e soltar (computador); no celular, abra o cartão e troque o responsável */
+document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.k-card[data-kid], .k-card[data-pkey]'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.kid || ('post:' + c.dataset.pkey)); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging'); });
+document.addEventListener('dragend', e => { document.querySelectorAll('.k-card.dragging').forEach(x => x.classList.remove('dragging')); document.querySelectorAll('.k-list.over').forEach(x => x.classList.remove('over')); });
+document.addEventListener('dragover', e => { const l = e.target.closest && e.target.closest('[data-drop]'); if (!l) return; e.preventDefault(); document.querySelectorAll('.k-list.over').forEach(x => x !== l && x.classList.remove('over')); l.classList.add('over'); });
+document.addEventListener('drop', e => { const l = e.target.closest && e.target.closest('[data-drop]'); if (!l) return; e.preventDefault(); l.classList.remove('over'); const id = e.dataTransfer.getData('text/plain'); if (!id) return; if (id.startsWith('post:')) moverPost(id.slice(5), l.dataset.drop); else if (l.dataset.drop !== 'agendar') moverCartao(id, l.dataset.drop); });
+document.addEventListener('change', async e => {
+  const di = e.target.closest && e.target.closest('input[data-pdata]'); if (!di) return;
+  const p = postById(di.dataset.pdata); if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(di.value)) return;
+  const ok = await saveField(p.id, 'data', di.value); if (!ok) return;
+  aplicarDatas(); toast('Data alterada para ' + di.value.split('-').reverse().join('/'));
+  if (ui.modalPost) { renderModal(); renderNav(); rerenderKeepOpen(); } else rerenderKeepOpen();
+});
+document.addEventListener('change', e => { const s = e.target.closest && e.target.closest('select[data-pmove]'); if (!s || !s.value) return; const d = s.value; s.value = ''; moverPost(s.dataset.pmove, d); });
+
+/* ---------------- reciclagem do perfil ---------------- */
+function viewReciclagem() {
+  const RC = window.RECICLAGEM || {}; const E = RC.estrategia || {};
+  const grupos = [...new Set(REC.map(r => r.quando))];
+  const f = ui.recFiltro || 'todos';
+  const lista = REC.filter(r => f === 'todos' || r.quando === f || ('st:' + stRec(r)) === f);
+  const avaliados = REC.filter(r => stRec(r) !== 'aguardando').length;
+  const pct = REC.length ? Math.round(avaliados / REC.length * 100) : 0;
+  const cnt = k => REC.filter(r => r.quando === k).length;
+  const kpis = '<div class="rec-table-wrap"><table class="rec-table"><thead><tr><th>Indicador</th><th>Hoje</th><th>Meta 30 dias</th><th>Como o banco ajuda</th></tr></thead><tbody>' +
+    (E.kpis || []).map(k => '<tr><td><b>' + esc(k[0]) + '</b></td><td class="num">' + esc(k[1]) + '</td><td class="num meta">' + esc(k[2]) + '</td><td>' + esc(k[3]) + '</td></tr>').join('') + '</tbody></table></div>';
+  const perfil = '<div class="rec-stats">' + (E.perfil || []).map(x => '<div class="stat"><b>' + esc(x[1]) + '</b><span>' + esc(x[0]) + '</span></div>').join('') + '</div>';
+  const top = '<ol class="rec-top">' + (E.top || []).map(x => '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + ' curtidas</b></li>').join('') + '</ol>';
+  const filtros = [['todos', 'Todos', REC.length]].concat(grupos.map(g => [g, g, cnt(g)]))
+    .concat(PAUTA_STATUS.map(s => ['st:' + s.k, s.l, REC.filter(r => stRec(r) === s.k).length]).filter(x => x[2] && x[0] !== 'st:aguardando' || x[0] === 'st:aguardando' && x[2]));
+  const diag = (RC.diagnostico || []);
+  return demoBanner() + hero('Reciclagem do perfil', esc(E.resumo || '') + ' Valide cada post do banco: leia o que fica e o que muda, ajuste o texto se precisar e marque o status.') +
+    '<section class="card section"><div class="section-head"><h2>Metas de 30 dias (fim de novembro)</h2>' +
+      (E.planilha ? '<a class="btn" href="' + esc(E.planilha) + '" target="_blank" rel="noopener">📊 Abrir a planilha</a>' : '') + '</div>' + kpis + '</section>' +
+    '<section class="card section rec-grid2">' +
+      '<div><h2>O que o perfil mostra hoje</h2>' + perfil + '<h3 class="rec-h3">Posts com mais curtidas</h3>' + top + '</div>' +
+      '<div><h2>Como reciclar</h2><ol class="rec-rules">' + (E.regras || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+      '<h3 class="rec-h3">Ações rápidas no perfil</h3><ul class="rec-acoes">' + (E.acoes || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+    '</section>' +
+    '<section class="card section"><div class="section-head"><h2>Banco de posts</h2></div>' +
+      '<div class="progress"><span><b>' + avaliados + ' de ' + REC.length + '</b> posts avaliados</span><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="filters">' + filtros.map(x => '<button class="filter' + (f === x[0] ? ' on' : '') + '" data-action="recfiltro" data-f="' + esc(x[0]) + '">' + (x[0].startsWith('st:') ? dot(x[0].slice(3)) : '') + esc(x[1]) + ' <small>' + x[2] + '</small></button>').join('') + '</div>' +
+      '<div class="pautas">' + (lista.length ? lista.map(recItem).join('') : '<div class="empty-state">Nenhum post aqui.</div>') + '</div>' +
+    '</section>' +
+    (diag.length ? '<section class="card section"><details class="rec-diag"><summary><h2>Diagnóstico dos ' + diag.length + ' posts publicados</h2><span>ver tabela</span></summary>' +
+      '<div class="rec-table-wrap"><table class="rec-table small"><thead><tr><th>Nº</th><th>Data</th><th>Post</th><th>Formato</th><th>Curtidas</th><th>Coment.</th><th>Visual</th><th>Ponto de atenção</th><th>Decisão</th></tr></thead><tbody>' +
+      diag.map(x => '<tr><td class="num">' + esc(x.n) + '</td><td>' + esc(x.data.slice(0, 5)) + '</td><td><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.tema) + '</a><br><small>' + esc(x.editoria) + '</small></td><td>' + esc(x.formato) + '</td><td class="num">' + esc(x.curtidas) + '</td><td class="num">' + esc(x.comentarios) + '</td><td>' + esc(x.visual) + '</td><td>' + esc(x.atencao) + '</td><td><b>' + esc(x.decisao) + '</b></td></tr>').join('') +
+      '</tbody></table></div></details><p class="rec-fonte">' + esc(E.fonte || '') + '</p></section>' : '');
+}
+function recItem(r) {
+  const open = !!ui.open[r.id];
+  const diag = (window.RECICLAGEM && window.RECICLAGEM.diagnostico) || [];
+  const nums = (r.origem.match(/\d+/g) || []); const ate = /\ba\b/.test(r.origem) && nums.length >= 2 ? Number(nums[1]) : null;
+  const lista = ate ? Array.from({ length: ate - Number(nums[0]) + 1 }, (_, i) => String(Number(nums[0]) + i)).concat(nums.slice(2)) : nums;
+  const origens = lista.map(n => diag.find(d => d.n === n)).filter(Boolean);
+  const ro = (label, val) => val ? '<div class="field"><div class="field-label">' + esc(label) + '</div><div class="readbox">' + esc(val) + '</div></div>' : '';
+  return '<article class="pauta rec' + (open ? ' open' : '') + '" data-pauta="' + esc(r.id) + '">' +
+    '<button class="pauta-head" data-action="toggle" data-id="' + esc(r.id) + '" aria-expanded="' + open + '">' +
+    '<div class="date-badge"><b>' + ddmm(r.data) + '</b><span>' + esc(r.cod) + ' · ' + WD[parseDate(r.data).wd] + '</span></div>' +
+    '<div><div class="t">' + esc(getField(r, 'tema')) + '</div><div class="chips"><span class="chip accent">' + esc(r.formatoOrig || r.formato) + '</span><span class="chip gold">' + esc(r.editoria.replace('Reciclagem · ', '')) + '</span><span class="chip">' + esc(r.okr) + '</span></div></div>' +
+    (liberadoInfo('pp-' + r.id) ? '<span class="st-pill">' + dot('aprovado') + 'Pauta aprovada</span>' : stPill(stRec(r))) + '<span class="caret">▾</span></button>' +
+    (open ? '<div class="pauta-body">' +
+      '<div class="rec-meta"><div><span>Intenção</span>' + esc(r.intencao) + '</div><div><span>KPI principal</span>' + esc(r.kpi) + '</div><div><span>CTA</span>' + esc(r.cta) + '</div></div>' +
+      '<div class="field"><div class="field-label">Post de origem</div><div class="readbox">' + (origens.length ? origens.map(o => '<a href="' + esc(o.link) + '" target="_blank" rel="noopener">nº ' + esc(o.n) + ' · ' + esc(o.tema) + ' (' + esc(o.data.slice(0, 5)) + ', ' + esc(o.curtidas) + ' curtidas)</a>').join('<br>') : esc(r.origem)) + '</div></div>' +
+      ro('O que reaproveitar', r.reaproveitar) + ro('O que refazer', r.refazer) +
+      fieldBox(r, 'tema', 'Gancho / título', { rows: 1 }) +
+      fieldBox(r, r.formato === 'Reels' ? 'roteiro' : 'copy', 'Estrutura', { rows: 4 }) +
+      fieldBox(r, 'legenda', 'Legenda', { rows: 6, count: true }) +
+      (r.pendencias && r.pendencias !== 'Nenhuma' ? '<div class="field"><div class="field-label">Pendências</div><div class="readbox rec-pend">' + esc(r.pendencias) + '</div></div>' : '') +
+      '<div class="field"><div class="field-label">Status da pauta</div>' + statusButtons('pp-' + r.id, stRec(r)) + '</div>' +
+      commentsBlock('pp-' + r.id) +
+    '</div>' : '') + '</article>';
+}
+function pautaItem(p) {
+  const d = parseDate(p.data);
+  const open = !!ui.open[p.id];
+  const isVid = catOf(p) === 'videos';
+  return '<article class="pauta' + (open ? ' open' : '') + '" data-pauta="' + esc(p.id) + '">' +
+    '<button class="pauta-head" data-action="toggle" data-id="' + esc(p.id) + '" aria-expanded="' + open + '">' +
+    '<div class="date-badge"><b>' + ddmm(p.data) + '</b><span>' + WD[d.wd] + '</span></div>' +
+    '<div><div class="t">' + esc(getField(p, 'tema')) + '</div>' + chipsFor(p) + '</div>' +
+    stPill(stPauta(p)) + '<span class="caret">▾</span></button>' +
+    (open ? '<div class="pauta-body">' +
+      fieldBox(p, 'tema', 'Título', { rows: 1 }) +
+      dataBox(p) +
+      etqBox(p) +
+      fieldBox(p, 'objetivo', 'Objetivo', { rows: 2 }) +
+      fieldBox(p, 'direcionamento', 'Direcionamento visual (briefing)', { rows: 3 }) +
+      (isVid ? fieldBox(p, 'roteiro', 'Roteiro', { rows: 5 }) : fieldBox(p, 'copy', catOf(p) === 'stories' ? 'Roteiro das telas' : 'Copy do criativo', { rows: 4 })) +
+      (temRoteiro(p) ? fieldBox(p, 'captacao', 'Direcionamento de captação', { rows: 4 }) : '') +
+      fieldBox(p, 'legenda', 'Legenda', { rows: 5, count: true }) +
+      '<div class="field"><div class="field-label">Status da pauta</div>' + statusButtons('pp-' + p.id, stPauta(p)) + '</div>' +
+      commentsBlock('pp-' + p.id) +
+      '<div class="excluir-row"><button class="link-btn danger" data-action="post-excluir" data-id="' + esc(p.id) + '">🗑 Excluir este post</button></div>' +
+      '</div>' : '') +
+    '</article>';
+}
+
+function viewBoard(cat) {
+  const c = CATS.find(x => x.k === cat);
+  const mp = postsOfMonth().filter(p => catOf(p) === cat);
+  const texts = {
+    criativos: 'Decida sobre o criativo de cada post. O quadro mostra a distribuição por status de uma vez, sem precisar filtrar.',
+    videos: 'Vídeos que ainda não foram gravados ficam com o roteiro editável. Quando o arquivo final chega, o player substitui o roteiro.',
+    stories: 'Conteúdo de Stories, no mesmo quadro das outras abas.'
+  };
+  const cols = STATUS.map(s => {
+    const items = mp.filter(p => stCriativo(p) === s.k);
+    return '<div class="col"><div class="col-head">' + dot(s.k) + esc(s.l) + '<span class="n">' + items.length + '</span></div>' +
+      (items.length ? items.map(postCard).join('') : '<div class="empty-col">Nenhum post</div>') + '</div>';
+  }).join('');
+  return demoBanner() + hero(c.l, texts[cat]) +
+    '<section class="card section"><div class="section-head"><h2>' + MONTHS[ui.month.m] + ' ' + ui.month.y + ' · ' + mp.length + ' posts</h2>' +
+    (cat === 'videos' || cat === 'stories' ? '<button class="btn" data-action="print-roteiros">⇩ Baixar roteiros e captação em PDF</button>' : '') + '</div>' +
+    '<div class="board">' + cols + '</div></section>';
+}
+function postCard(p) {
+  const fs = filesOf(p);
+  const f = fs[0];
+  const cat = catOf(p);
+  const last = (state.comments[p.id] || []).slice(-1)[0];
+  const thumb = f
+    ? '<div class="thumb" style="background-image:url(\'' + thumbOf(f) + '\')">' + (f.tipo === 'video' ? '<div class="play"><i>▶</i></div>' : '') +
+      '<span class="tag">' + esc(p.formato) + '</span>' + (fs.length > 1 ? '<span class="tag cnt">' + fs.length + (cat === 'stories' ? ' telas' : ' imagens') + '</span>' : '') + '</div>'
+    : '<div class="thumb"><div class="noart"><div><b>' + (cat === 'videos' ? 'Aguardando gravação' : 'Arte em produção') + '</b>' + (cat === 'videos' ? 'Roteiro disponível para revisão' : 'O briefing já está no post') + '</div></div><span class="tag">' + esc(p.formato) + '</span></div>';
+  return '<button class="pcard ' + (cat === 'stories' ? 'story' : cat === 'videos' ? 'video' : '') + '" data-action="open" data-id="' + esc(p.id) + '">' + thumb +
+    '<div class="info"><span class="d">' + ddmm(p.data) + ' · ' + WD[parseDate(p.data).wd] + '</span><span class="t">' + esc(getField(p, 'tema')) + '</span>' +
+    (last ? '<span class="c">"' + esc(last.texto) + '"</span>' : '') + '</div></button>';
+}
+
+/* ---------------- modal ---------------- */
+function openModal(id, list) {
+  ui.modalPost = id; ui.modalPosts = list || null; ui.slide = 0;
+  renderModal();
+  $('#modal').classList.add('open'); $('#modal').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  $('#modal').scrollTop = 0;
+}
+function closeModal() {
+  ui.etq = null;
+  if (hasDirty($('#sheet')) && !confirmDiscard()) return;
+  $('#modal').classList.remove('open'); $('#modal').setAttribute('aria-hidden', 'true');
+  $('#sheet').innerHTML = ''; document.body.style.overflow = '';
+  ui.modalPost = null; ui.kEditando = null; render();
+}
+function confirmDiscard() { return window.confirm('Há texto editado que não foi salvo. Fechar mesmo assim?'); }
+/* mídia do post aberto (arte, carrossel ou vídeo). Trocar de tela só redesenha este bloco. */
+function mediaHTML(p) {
+  const fs = filesOf(p), isVid = catOf(p) === 'videos';
+  let m;
+  if (!fs.length) {
+    m = '<div class="noart"><b>' + (isVid ? 'Vídeo ainda não gravado' : 'Arte em produção') + '</b>' + (isVid ? 'Revise o roteiro ao lado. Quando o vídeo final chegar, ele aparece aqui.' : 'Quando a arte estiver pronta, ela aparece aqui para aprovação.') + '</div>';
+  } else {
+    const i = Math.min(ui.slide, fs.length - 1), f = fs[i];
+    m = (f.tipo === 'video' ? (f.url ? '<video src="' + esc(f.url) + '" controls playsinline style="width:100%;max-height:calc(100vh - 120px)"></video>' : '<iframe src="' + vidEmbed(f.id) + '" allow="autoplay; fullscreen" allowfullscreen title="Vídeo"></iframe>') : '<img src="' + esc(srcOf(f)) + '" alt="Slide ' + (i + 1) + '" onerror="this.outerHTML=\'<div class=&quot;broken&quot;><b>Não consegui abrir esta imagem</b>Confira se o arquivo no Drive está compartilhado como “Qualquer pessoa com o link”.</div>\'">') +
+      (fs.length > 1 ? '<button class="nav-arrow prev" data-action="slide" data-dir="-1" aria-label="Anterior">‹</button><button class="nav-arrow next" data-action="slide" data-dir="1" aria-label="Próximo">›</button><span class="tag counter">' + (i + 1) + ' / ' + fs.length + '</span>' : '');
+  }
+  return m;
+}
+function renderModal() {
+  const p = postById(ui.modalPost); if (!p) return;
+  const fs = filesOf(p);
+  const cat = catOf(p);
+  const isVid = cat === 'videos';
+  const sheet = $('#sheet');
+  const media = mediaHTML(p);
+  const siblings = ui.modalPosts && ui.modalPosts.length > 1
+    ? '<div class="day-switch">' + ui.modalPosts.map(id => { const q = postById(id); return '<button class="filter' + (id === p.id ? ' on' : '') + '" data-action="switch" data-id="' + esc(id) + '">' + esc(q.formato) + '</button>'; }).join('') + '</div>' : '';
+  // guarda rascunhos de comentário e a rolagem para não perder nada quando o card é redesenhado
+  const mesmo = sheet.dataset.post === p.id, rasc = {}, rol = { d: 0, m: 0 };
+  if (mesmo) {
+    sheet.querySelectorAll('[data-cform]').forEach(f => { const t = f.querySelector('[data-ctext]'); if (t && t.value) rasc[f.dataset.cform] = t.value; });
+    rol.d = (sheet.querySelector('.detail') || {}).scrollTop || 0; rol.m = $('#modal').scrollTop;
+  }
+  sheet.dataset.post = p.id;
+  sheet.className = 'sheet';
+  sheet.innerHTML = '<div class="media">' + media + '</div>' +
+    '<div class="detail">' +
+    '<div class="detail-head"><div><div class="d">' + fullDate(p.data) + '</div><h2>' + esc(getField(p, 'tema')) + '</h2></div><button class="close" data-action="close" aria-label="Fechar">✕</button></div>' +
+    siblings + chipsFor(p) +
+    '<div class="field"><div class="field-label">Status do criativo</div>' + statusButtons(p.id, stCriativo(p)) +
+    '<div style="font-size:12px;color:var(--faint)">Pauta: ' + stPill(stPauta(p)) + '</div></div>' +
+    (function () { const e = etapaDe(p); return '<div class="etapa-note">' + dotEtapa(e.k) + 'No quadro: <b>' + esc(ET[e.k].l) + '</b> · ' + esc(e.titulo) + ' <a href="#/pendencias">ver quadro →</a></div>'; })() +
+    (fs.length ? '<div class="downloads">' + (fs.length === 1 ? '<a class="btn sm" href="' + esc(dlOf(fs[0])) + '"' + dlAttr(fs[0]) + '>⇩ Baixar ' + (fs[0].tipo === 'video' ? 'vídeo' : 'imagem') + '</a>'
+      : fs.map((f, i) => '<a class="btn sm" href="' + esc(dlOf(f)) + '"' + dlAttr(f) + '>⇩ ' + (i + 1) + '</a>').join('')) + '</div>' : '') +
+    (DESIGN ? arteBox(p) : '') +
+    '<div class="divider"></div>' +
+    fieldBox(p, 'tema', 'Título', { rows: 1 }) +
+    dataBox(p) +
+    etqBox(p) +
+    fieldBox(p, 'objetivo', 'Objetivo', { rows: 2 }) +
+    fieldBox(p, 'direcionamento', 'Direcionamento visual (briefing)', { rows: 3 }) +
+    (isVid ? fieldBox(p, 'roteiro', 'Roteiro', { rows: 6 }) : fieldBox(p, 'copy', cat === 'stories' ? 'Roteiro das telas' : 'Copy do criativo', { rows: 3 })) +
+    (temRoteiro(p) ? fieldBox(p, 'captacao', 'Direcionamento de captação', { rows: 4 }) +
+      '<div class="downloads"><button class="btn sm" data-action="print-roteiro" data-id="' + esc(p.id) + '">⇩ Baixar roteiro e captação (PDF)</button></div>' : '') +
+    fieldBox(p, 'legenda', 'Legenda', { rows: 6, count: true }) +
+    commentsBlock(p.id) +
+    '<div class="excluir-row"><button class="link-btn danger" data-action="post-excluir" data-id="' + esc(p.id) + '">🗑 Excluir este post</button></div>' +
+    '</div>';
+  Object.entries(rasc).forEach(([k, v]) => { const f = sheet.querySelector('[data-cform="' + CSS.escape(k) + '"]'); const t = f && f.querySelector('[data-ctext]'); if (t) t.value = v; });
+  if (mesmo) { const d = sheet.querySelector('.detail'); if (d) d.scrollTop = rol.d; $('#modal').scrollTop = rol.m; }
+  requestAnimationFrame(() => autosize(sheet));
+}
+
+/* ---------------- print ---------------- */
+function printDoc(title, items) {
+  const pr = $('#print');
+  pr.innerHTML = '<h1>' + esc(title) + '</h1><div class="sub">' + esc(C.cliente) + ' · ' + MONTHS[ui.month.m] + ' ' + ui.month.y + '</div>' + items.join('');
+  window.print();
+}
+const temRoteiro = p => catOf(p) === 'videos' || catOf(p) === 'stories';
+function roteiroItem(p) {
+  const isVid = catOf(p) === 'videos';
+  return '<div class="item"><h3>' + esc(getField(p, 'tema')) + '</h3><div class="meta">' + fullDate(p.data) + ' · ' + esc(p.formato) + '</div>' +
+    printSec('Objetivo', getField(p, 'objetivo')) + printSec('Direcionamento visual', getField(p, 'direcionamento')) +
+    printSec(isVid ? 'Roteiro' : 'Roteiro das telas', getField(p, isVid ? 'roteiro' : 'copy')) +
+    printSec('Direcionamento de captação', getField(p, 'captacao')) + printSec('Legenda', getField(p, 'legenda')) + '</div>';
+}
+function printRoteiro(id) { const p = postById(id); if (p) printDoc('Roteiro e captação', [roteiroItem(p)]); }
+function printSec(label, text) { return text ? '<h4>' + esc(label) + '</h4><p>' + esc(text) + '</p>' : ''; }
+function printRoteiros() {
+  const its = postsOfMonth().filter(temRoteiro);
+  if (!its.length) return toast('Nenhum roteiro de Reels ou Stories neste mês.');
+  printDoc('Roteiros e captação do mês · Reels e Stories', its.map(roteiroItem));
+}
+function printPauta() {
+  const mp = postsOfMonth();
+  if (!mp.length) return toast('Nenhuma pauta neste mês.');
+  printDoc('Pré-pauta do mês', mp.map(p => '<div class="item"><h3>' + esc(getField(p, 'tema')) + '</h3><div class="meta">' + fullDate(p.data) + ' · ' + esc(p.formato) + ' · ' + esc((p.redes || []).join(', ')) + ' · ' + ST[stPauta(p)].l + '</div>' +
+    printSec('Objetivo', getField(p, 'objetivo')) + printSec('Direcionamento visual', getField(p, 'direcionamento')) + printSec(catOf(p) === 'videos' ? 'Roteiro' : 'Copy do criativo', getField(p, catOf(p) === 'videos' ? 'roteiro' : 'copy')) + printSec('Legenda', getField(p, 'legenda')) + '</div>'));
+}
+
+/* ---------------- render / routing ---------------- */
+function autosize(root) {
+  (root || document).querySelectorAll('textarea[data-field]').forEach(t => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 520) + 'px'; });
+}
+function hasDirty(root) { return !!(root && root.querySelector('textarea[data-field].dirty')); }
+function render() {
+  const r = (location.hash.replace(/^#\/?/, '') || 'home').split('?')[0];
+  ui.route = ['home', 'calendario', 'pendencias', 'pauta', 'reciclagem', 'criativos', 'videos', 'stories'].includes(r) ? r : 'home';
+  renderNav();
+  const v = $('#view');
+  v.dataset.route = ui.route;
+  v.innerHTML = ui.route === 'home' ? viewHome() : ui.route === 'calendario' ? viewCalendar() : ui.route === 'pauta' ? viewPauta() : ui.route === 'reciclagem' ? viewReciclagem() : ui.route === 'pendencias' ? viewPendencias() : viewBoard(ui.route);
+  autosize(v);
+}
+window.addEventListener('hashchange', () => {
+  if (hasDirty($('#view')) && !confirmDiscard()) return;
+  render(); window.scrollTo(0, 0);
+});
+
+/* ---------------- events ---------------- */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-action]');
+  if (!el) { if (e.target.id === 'modal') closeModal(); return; }
+  const a = el.dataset.action;
+  if (a === 'sair-link') {
+    e.preventDefault();
+    ['ina-aprovador', 'ina-revisor', 'ina-nome'].forEach(lsDel);
+    toast('Identidade removida deste navegador. Abra o seu link pessoal para comentar com o seu nome.', 5000);
+    setTimeout(() => { location.href = location.pathname; }, 1500);
+    return;
+  }
+  if (a === 'month') {
+    if (hasDirty(document) && !confirmDiscard()) return;
+    let m = ui.month.m + Number(el.dataset.dir), y = ui.month.y;
+    if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+    ui.month = { y, m }; ui.open = {}; render();
+  } else if (a === 'theme') {
+    const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', cur); lsSet('ina-tema', cur); syncTheme();
+  } else if (a === 'day') {
+    const ids = postsOfMonth().filter(p => p.data === el.dataset.date).map(p => p.id);
+    openModal(ids[0], ids);
+  } else if (a === 'open') {
+    openModal(el.dataset.id);
+  } else if (a === 'switch') {
+    if (hasDirty($('#sheet')) && !confirmDiscard()) return;
+    ui.modalPost = el.dataset.id; ui.slide = 0; renderModal();
+  } else if (a.startsWith('etq-')) {
+    const p = el.dataset.id ? (postById(el.dataset.id) || (typeof recById === 'function' && recById(el.dataset.id))) : (ui.etq && postById(ui.etq.id));
+    if (a === 'etq-close') { const q = ui.etq && postById(ui.etq.id); ui.etq = null; if (q) etqRefresh(q); return; }
+    if (!p) return;
+    const nomeAtual = () => { const i = document.querySelector('[data-etqwrap="' + CSS.escape(p.id) + '"] [data-etqnome]'); return i ? i.value : null; };
+    if (a === 'etq-open') { if (ui.etq && ui.etq.id === p.id) { ui.etq = null; etqRefresh(p); return; } await etqMigrar(p); ui.etq = { id: p.id, modo: 'lista' }; etqRefresh(p); }
+    else if (a === 'etq-back') { ui.etq = { id: p.id, modo: 'lista' }; etqRefresh(p); }
+    else if (a === 'etq-new') { ui.etq = { id: p.id, modo: 'nova', nome: '', cor: ETQ_CORES[etqLista().length % ETQ_CORES.length] }; etqRefresh(p); }
+    else if (a === 'etq-edit') { const e = etqLista().find(x => x.id === el.dataset.eid); ui.etq = { id: p.id, modo: 'editar', eid: el.dataset.eid, nome: e ? e.n : '', cor: e ? e.c : ETQ_CORES[0] }; etqRefresh(p); }
+    else if (a === 'etq-cor') { ui.etq.nome = nomeAtual(); ui.etq.cor = el.dataset.c; etqRefresh(p); }
+    else if (a === 'etq-toggle') {
+      const ids = etqIds(p); const i = ids.indexOf(el.dataset.eid); if (i >= 0) ids.splice(i, 1); else ids.push(el.dataset.eid);
+      await saveField(p.id, 'etiquetas', ids.join(',')); etqRefresh(p); renderNav();
+    } else if (a === 'etq-save') {
+      const nome = (nomeAtual() || '').trim(); if (!nome) { toast('Dê um nome para a etiqueta.'); return; }
+      const L = etqLista();
+      if (ui.etq.modo === 'editar') { const e = L.find(x => x.id === ui.etq.eid); if (e) { e.n = nome; e.c = ui.etq.cor; } }
+      else { const e = { id: 'e' + Date.now().toString(36), n: nome, c: ui.etq.cor }; L.push(e); const ids = etqIds(p); ids.push(e.id); await etqSalvarLista(L); await saveField(p.id, 'etiquetas', ids.join(',')); ui.etq = { id: p.id, modo: 'lista' }; etqRefresh(p); renderNav(); toast('Etiqueta criada'); return; }
+      await etqSalvarLista(L); ui.etq = { id: p.id, modo: 'lista' }; etqRefresh(p); renderNav(); toast('Etiqueta salva');
+    } else if (a === 'etq-del') {
+      if (!window.confirm('Excluir esta etiqueta de todos os posts?')) return;
+      await etqSalvarLista(etqLista().filter(x => x.id !== ui.etq.eid).concat([Object.assign({}, etqTodas().find(x => x.id === ui.etq.eid) || { id: ui.etq.eid, n: '' }, { del: true })])); ui.etq = { id: p.id, modo: 'lista' }; etqRefresh(p); renderNav(); toast('Etiqueta excluída');
+    }
+  } else if (a === 'post-excluir' || a === 'post-restaurar') {
+    const p = TODOS_POSTS.find(x => x.id === el.dataset.id); if (!p) return;
+    e.stopPropagation();
+    if (a === 'post-excluir') {
+      if (!window.confirm('Excluir o post "' + getField(p, 'tema') + '"?\n\nEle sai do calendário, das pautas e do quadro de aprovação. Dá para restaurar depois em "Posts excluídos", no fim de Pautas do mês.')) return;
+      const quem = APROVADOR_NOME || REVISOR_NOME || lsGet('ina-nome', '') || '';
+      if (!await saveField(p.id, 'excluido', quem + '|' + new Date().toISOString())) return;
+      aplicarDatas(); if (ui.modalPost === p.id) closeModal(); rerenderKeepOpen(); renderNav(); toast('Post excluído · dá para restaurar em Pautas do mês');
+    } else {
+      if (!await saveField(p.id, 'excluido', '')) return;
+      aplicarDatas(); rerenderKeepOpen(); renderNav(); toast('Post restaurado');
+    }
+  } else if (a === 'close') {
+    closeModal();
+  } else if (a === 'slide') {
+    const n = filesOf(postById(ui.modalPost)).length;
+    ui.slide = (ui.slide + Number(el.dataset.dir) + n) % n;
+    // troca só a imagem: comentário em digitação, campos e rolagem continuam onde estavam
+    const box = $('#sheet .media'); if (box) box.innerHTML = mediaHTML(postById(ui.modalPost)); else renderModal();
+  } else if (a === 'status') {
+    const key = el.dataset.key, val = el.dataset.val;
+    if (val === 'aprovado') {
+      if (!APROVADOR_NOME) { toast('Só o Ivaldo pode aprovar. Para liberar o post para eles, comente "aprovado" pelo seu link de revisão.', 5000); return; }
+      if (state.status[key] === 'aprovado') return;
+      const p = postOfKey(key);
+      try {
+        const r = await rpc('aprovar_status', { p_slug: SLUG, p_post_key: key, p_codigo: APROVADOR_CODE, p_titulo: p ? getField(p, 'tema') : '', p_detalhe: p ? detalheDe(p) : '' });
+        if (!(typeof r === 'string' && r.startsWith('ok'))) throw new Error(r);
+        state.status[key] = 'aprovado'; toast('Aprovado por ' + APROVADOR_NOME + ' · equipe avisada no Chat', 4000);
+      } catch (err) { toast('Não foi possível aprovar. Tente de novo.'); return; }
+      if (ui.modalPost) { renderModal(); renderNav(); } else rerenderKeepOpen();
+      return;
+    }
+    el.parentElement.querySelectorAll('.st-btn').forEach(b => b.classList.toggle('on', b === el));
+    await saveStatus(key, val);
+    if (AVISO_ST.includes(val) && liberadoInfo(key)) await saveField(key, 'liberado_naves', '');
+    toast('Status: ' + ST[val].l);
+    if (ui.modalPost) { renderNav(); } else rerenderKeepOpen();
+    aposMudarStatus(key, val);
+  } else if (a === 'cat') {
+    ui.cat = el.dataset.cat; ui.ppFilter = 'todas'; render();
+  } else if (a === 'k-status') {
+    e.stopPropagation(); el.disabled = true;
+    await saveStatus(el.dataset.key, el.dataset.val);
+    toast(el.dataset.val === 'agendado' ? 'Post marcado como agendado' : 'Post marcado como publicado');
+    rerenderKeepOpen(); renderNav();
+  } else if (a === 'sync') {
+    el.textContent = 'Atualizando…'; await sincronizar(true); el.textContent = 'Atualizar agora'; toast('Portal atualizado');
+  } else if (a === 'kfiltro') {
+    ui.kFiltro = el.dataset.f; render();
+  } else if (a === 'kauto') {
+    ui.kAuto = ui.kAuto === false; render();
+  } else if (a === 'k-abrir-post') {
+    e.stopPropagation(); abrirPostPorChave(el.dataset.key);
+  } else if (a === 'k-novo') {
+    abrirFormPendencia({ responsavel: el.dataset.resp || 'social', prioridade: 'media' });
+  } else if (a === 'k-editar') {
+    const c = pend.cards.find(x => String(x.id) === el.dataset.kid); if (c) abrirFormPendencia(c);
+  } else if (a === 'k-feito') {
+    const c = pend.cards.find(x => String(x.id) === el.dataset.kid); if (!c) return;
+    const campos = c.feito ? { feito: false, feito_em: null } : { feito: true, feito_em: new Date().toISOString() };
+    try { await atualizarPendencia(c.id, campos); toast(c.feito ? 'Cartão concluído' : 'Cartão reaberto'); } catch (err) { return; }
+    if (ui.kEditando) closeModal(); else { rerenderKeepOpen(); renderNav(); }
+  } else if (a === 'k-apagar') {
+    if (!el.classList.contains('confirm')) { el.classList.add('confirm'); el.textContent = 'Confirmar: apagar de vez?'; setTimeout(() => { if (el.isConnected) { el.classList.remove('confirm'); el.textContent = 'Apagar cartão'; } }, 4000); return; }
+    el.disabled = true;
+    if (await apagarPendencia(el.dataset.kid)) { toast('Cartão apagado'); closeModal(); } else el.disabled = false;
+  } else if (a === 'k-salvar') {
+    const form = el.closest('[data-kform]');
+    const titulo = $('#kf-titulo').value.trim();
+    if (!titulo) { toast('Escreva o título do cartão.'); $('#kf-titulo').focus(); return; }
+    const postSel = $('#kf-post').value;
+    const dados = { titulo, descricao: $('#kf-desc').value.trim(), responsavel: $('#kf-resp').value, prazo: $('#kf-prazo').value || null, prioridade: $('#kf-prio').value, post_key: postSel || null };
+    el.disabled = true;
+    try {
+      if (form.dataset.kform) { await atualizarPendencia(form.dataset.kform, dados); toast('Cartão salvo'); }
+      else { await criarPendencia(dados); toast('Cartão criado'); }
+      closeModal();
+    } catch (err) { toast('Não foi possível salvar o cartão. Confira se o SQL das pendências foi rodado.'); el.disabled = false; }
+  } else if (a === 'recfiltro') {
+    ui.recFiltro = el.dataset.f; render();
+  } else if (a === 'ppfilter') {
+    ui.ppFilter = el.dataset.f; render();
+  } else if (a === 'toggle') {
+    const id = el.dataset.id;
+    if (ui.open[id] && hasDirty(el.closest('.pauta')) && !confirmDiscard()) return;
+    ui.open[id] = !ui.open[id]; rerenderKeepOpen();
+  } else if (a === 'save-field') {
+    const wrap = el.closest('[data-fieldwrap]'); const ta = wrap.querySelector('textarea');
+    const p = postById(ta.dataset.id) || recById(ta.dataset.id);
+    el.disabled = true; el.textContent = 'Salvando…';
+    const tinhaArte = ta.dataset.field === 'arquivos' && filesOf(p).length > 0;
+    if (ta.dataset.field === 'arquivos') {
+      const lines = ta.value.split('\n').filter(l => l.trim());
+      const n = parseArquivos(ta.value, false).length;
+      if (lines.length && n < lines.length) { toast('Algum link não é do Google Drive. Confira e tente de novo.'); el.disabled = false; el.textContent = 'Salvar'; return; }
+    }
+    const ok = await saveField(p.id, ta.dataset.field, ta.value);
+    el.textContent = 'Salvar';
+    if (ok && ta.dataset.field === 'arquivos') {
+      ta.classList.remove('dirty');
+      await saveStatus(p.id, 'aguardando');
+      if (liberadoInfo(p.id)) await saveField(p.id, 'liberado_naves', '');
+      toast(ta.value.trim() ? 'Arte enviada para aprovação' : 'Arte removida');
+      ui.slide = 0; renderModal(); renderNav();
+      if (ta.value.trim()) avisarArteNova(p, tinhaArte);
+    } else if (ok) { ta.classList.remove('dirty'); wrap.querySelector('[data-saved]').style.visibility = 'visible'; toast('Texto salvo');
+      if (ta.dataset.field === 'tema' || ta.dataset.field === 'tags') {
+        renderNav();
+        const box = wrap.closest('.detail') || wrap.closest('[data-pauta]');
+        if (box) {
+          const ch = box.querySelector('.chips'); if (ch) ch.outerHTML = chipsFor(p);
+          const tt = box.querySelector('.detail-head h2') || box.querySelector('.pauta-head .t'); if (tt && ta.dataset.field === 'tema') tt.textContent = getField(p, 'tema');
+        }
+      }
+    }
+    else el.disabled = false;
+  } else if (a === 'comment') {
+    const form = el.closest('[data-cform]');
+    const texto = form.querySelector('[data-ctext]').value.trim();
+    const autor = form.querySelector('[data-cname]').value.trim();
+    if (!texto) { form.querySelector('[data-ctext]').focus(); return; }
+    if (autor) lsSet('ina-nome', autor);
+    // aprovador escreveu "aprovado": pede confirmação antes de mudar o status
+    const decisao = form.dataset.decisao || '';
+    if (APROVADOR_NOME && !DEMO && ehAprovacao(texto) && !decisao) { mostrarConfirmacaoAprovacao(form); return; }
+    if (!APROVADOR_NOME && REVISOR_NOME && !DEMO && ehAprovacao(texto) && !decisao && (form.dataset.cform.startsWith('pp-') || podeLiberar())) { mostrarConfirmacaoAprovacao(form, true); return; }
+    delete form.dataset.decisao;
+    el.disabled = true;
+    await addComment(form.dataset.cform, autor, texto);
+    form.querySelector('[data-ctext]').value = ''; // já enviado: não volta como rascunho
+    const aprovou = decisao === 'aprovar' ? await tentarAprovar(form.dataset.cform, { autor, texto })
+      : decisao === 'liberar' ? await tentarLiberar(form.dataset.cform, { autor, texto }) : false;
+    if (!aprovou) { aposComentar(form.dataset.cform, { autor, texto }); toast('Comentário enviado'); }
+    if (ui.modalPost) {
+      const keep = hasDirty($('#sheet'));
+      if (!keep) { renderModal(); } else { form.querySelector('[data-ctext]').value = ''; el.disabled = false; }
+    } else rerenderKeepOpen();
+  } else if (a === 'aprov-sim' || a === 'aprov-nao') {
+    const form = el.closest('[data-cform]');
+    form.dataset.decisao = a === 'aprov-sim' ? (el.dataset.liberar ? 'liberar' : 'aprovar') : 'comentar';
+    form.querySelector('.aprov-confirm').remove();
+    const send = form.querySelector('[data-action="comment"]'); send.disabled = false; send.click();
+  } else if (a === 'aprov-cancel') {
+    const box = el.closest('.aprov-confirm'); const form = el.closest('[data-cform]');
+    box.remove(); form.querySelector('[data-action="comment"]').disabled = false; form.querySelector('[data-ctext]').focus();
+  } else if (a === 'c-edit') {
+    const box = el.closest('.comment'); const c = findComment(box.dataset.ckey, box.dataset.cid); if (!c) return;
+    box.querySelector('p').outerHTML = '<div class="c-edit"><textarea rows="3">' + esc(c.texto) + '</textarea><div class="field-actions"><button class="btn sm" data-action="c-cancel">Cancelar</button><button class="btn primary sm" data-action="c-save">Salvar</button></div></div>';
+    box.querySelector('.c-actions').style.display = 'none';
+    const ta = box.querySelector('.c-edit textarea'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+  } else if (a === 'c-cancel') {
+    refreshAfterComment();
+  } else if (a === 'c-save') {
+    const box = el.closest('.comment'); const texto = box.querySelector('.c-edit textarea').value.trim();
+    if (!texto) { toast('O comentário não pode ficar vazio. Use "Apagar" para removê-lo.'); return; }
+    el.disabled = true;
+    if (await editComment(box.dataset.ckey, box.dataset.cid, texto)) { toast('Comentário editado'); refreshAfterComment(); } else el.disabled = false;
+  } else if (a === 'c-del') {
+    if (!el.classList.contains('confirm')) { el.classList.add('confirm'); el.textContent = 'Confirmar?'; setTimeout(() => { if (el.isConnected) { el.classList.remove('confirm'); el.textContent = 'Apagar'; } }, 4000); return; }
+    const box = el.closest('.comment'); el.disabled = true;
+    if (await deleteComment(box.dataset.ckey, box.dataset.cid)) { toast('Comentário apagado'); refreshAfterComment(); } else el.disabled = false;
+  } else if (a === 'print-roteiros') printRoteiros();
+  else if (a === 'print-roteiro') printRoteiro(el.dataset.id);
+  else if (a === 'print-pauta') printPauta();
+});
+function refreshAfterComment() {
+  if (ui.modalPost) {
+    if (!hasDirty($('#sheet'))) return renderModal();
+    // há texto não salvo no post: atualiza só a lista de comentários
+    const old = $('#sheet .comments'); if (!old) return;
+    const key = old.closest('.field').querySelector('[data-cform]').dataset.cform;
+    const tmp = document.createElement('div'); tmp.innerHTML = commentsBlock(key);
+    old.replaceWith(tmp.querySelector('.comments'));
+  } else rerenderKeepOpen();
+}
+function rerenderKeepOpen() {
+  // re-renderiza a view sem perder textos não salvos
+  const v = $('#view');
+  const drafts = [...v.querySelectorAll('textarea[data-field].dirty')].map(t => ({ id: t.dataset.id, f: t.dataset.field, v: t.value }));
+  const y = window.scrollY;
+  render();
+  drafts.forEach(d => {
+    const t = v.querySelector('textarea[data-id="' + CSS.escape(d.id) + '"][data-field="' + d.f + '"]');
+    if (t) { t.value = d.v; markDirty(t); }
+  });
+  window.scrollTo(0, y);
+}
+function markDirty(t) {
+  const wrap = t.closest('[data-fieldwrap]'); if (!wrap) return;
+  t.classList.add('dirty');
+  wrap.querySelector('[data-saved]').style.visibility = 'hidden';
+  wrap.querySelector('[data-action="save-field"]').disabled = false;
+}
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.matches('[data-etqbusca]')) { const q = t.value.trim().toLowerCase(); t.closest('.etq-pop').querySelectorAll('[data-etqnome-item]').forEach(r => { r.style.display = !q || r.dataset.etqnomeItem.includes(q) ? '' : 'none'; }); return; }
+  if (t.matches('[data-etqnome]')) { const pv = t.closest('.etq-pop').querySelector('.etq-chip'); if (pv) pv.textContent = t.value || 'Prévia'; if (ui.etq) ui.etq.nome = t.value; return; }
+  if (t.matches('textarea[data-field]')) {
+    markDirty(t); autosize(t.parentElement);
+    const c =t.closest('[data-fieldwrap]').querySelector('[data-count]');
+    if (c) c.textContent = t.value.length + ' caracteres';
+  } else if (t.matches('[data-ctext]')) {
+    t.closest('[data-cform]').querySelector('[data-ccount]').textContent = t.value.length + ' caracteres';
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.matches && e.target.matches('.k-card[data-kid]')) { e.target.click(); return; }
+  if (!$('#modal').classList.contains('open')) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.target.matches('textarea, input')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    const btn = $('#sheet .nav-arrow.' + (e.key === 'ArrowRight' ? 'next' : 'prev'));
+    if (btn) btn.click();
+  }
+});
+window.addEventListener('beforeunload', e => { if (hasDirty(document)) { e.preventDefault(); e.returnValue = ''; } });
+/* ---------- sincronização automática ----------
+   Busca status, comentários, textos e artes no banco a cada 20 s (e ao voltar para a aba),
+   para que o que o designer ou a equipe salvam apareça para todos sem recarregar a página.
+   Não redesenha a tela enquanto alguém está escrevendo. */
+let ultimaSync = null, syncRodando = false;
+function ocupado() {
+  const a = document.activeElement;
+  if (a && (a.matches('textarea, input, select') && a.closest('#view, #sheet'))) return true;
+  if (hasDirty(document) || ui.kEditando) return true;
+  if (document.querySelector('.c-edit, .aprov-confirm, .etq-pop')) return true;
+  return [...document.querySelectorAll('[data-ctext]')].some(t => t.value.trim());
+}
+async function sincronizar(forcar) {
+  if (DEMO || syncRodando || document.visibilityState !== 'visible') return;
+  syncRodando = true;
+  try {
+    const antes = JSON.stringify([state.status, state.comments, state.fields, state.arqVer, pend.cards]);
+    await Promise.all([loadAll(true), carregarPendencias()]);
+    ultimaSync = new Date(); marcarSync();
+    const mudou = JSON.stringify([state.status, state.comments, state.fields, state.arqVer, pend.cards]) !== antes;
+    if ((mudou || forcar) && !ocupado()) {
+      if (ui.modalPost) { renderModal(); renderNav(); } else if (!ui.kEditando) rerenderKeepOpen();
+    }
+  } finally { syncRodando = false; }
+}
+function marcarSync() {
+  const el = $('#syncInfo'); if (!el || !ultimaSync) return;
+  el.textContent = 'Atualizado às ' + ultimaSync.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+setInterval(() => sincronizar(false), 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizar(false); });
+
+function syncTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  $('#themeSwitch').setAttribute('aria-checked', String(dark));
+}
+
+/* ---------------- init ---------------- */
+$('#subtitle').textContent = C.subtitulo || 'Portal Social Media';
+$('#agency').textContent = C.agencia ? 'Feito por ' + C.agencia : '';
+document.title = (C.cliente || 'INA') + ' · ' + (C.subtitulo || 'Portal Social Media');
+syncTheme();
+render();
+/* link direto para um post: ?post=ID (criativo) ou ?post=pp-ID (pauta) */
+function abrirPostDoLink() {
+  let key = null; try { key = new URLSearchParams(location.search).get('post'); } catch (e) {}
+  if (!key) return;
+  const p = postOfKey(key); if (!p) return;
+  if (!p.data) { ui.open[p.id] = true; location.hash = '#/reciclagem'; render();
+    setTimeout(() => { const el = document.querySelector('[data-pauta="' + CSS.escape(p.id) + '"]'); if (el) el.scrollIntoView({ block: 'start' }); }, 50); return; }
+  const d = parseDate(p.data); ui.month = { y: d.y, m: d.m };
+  if (key.startsWith('pp-')) { ui.cat = catOf(p); ui.open[p.id] = true; location.hash = '#/pauta'; render();
+    setTimeout(() => { const el = document.querySelector('[data-pauta="' + CSS.escape(p.id) + '"]'); if (el) el.scrollIntoView({ block: 'start' }); }, 50); }
+  else { if (!location.hash || location.hash === '#/home') location.hash = '#/' + catOf(p); render(); openModal(p.id); }
+}
+sha256(MY_TOKEN).then(h => { MY_HASH = h; }).finally(() => Promise.all([loadAll(), carregarAprovador(), carregarRevisor(), carregarPendencias()]).then(() => { ultimaSync = new Date(); marcarSync(); render(); abrirPostDoLink(); }));
+})();
+</script>
+</body>
+</html>
